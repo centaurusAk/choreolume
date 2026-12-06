@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.1.1 — 2026-12-06
+- Replaced local-only `.mp4` relative links in `threshold-dolly-production-recipe.md` with archive paths and distributed PNG evidence links for zero broken links on clean clones.
+
 ## v0.1.0 — 2026-12-06 (Initial ChoreoLume Release)
 - Established `choreolume` (`Intelligence in motion.`) from the verified `creative-development-lab` experiments (`Exp 0A`, `Exp 0B`, `Exp 1`, `Exp 2 — Stillroom`, and `Exp 3`).
 - Packaged six project-scoped agent skills under `.agents/skills/`, `creative-pack/CAPABILITY_INDEX.md`, MIT-vendored `image_sanity_check.py`, `blender_mcp_shim.py`, and the verified [threshold-dolly-production-recipe.md](creative-pack/references/threshold-dolly-production-recipe.md).
