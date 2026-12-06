@@ -1,0 +1,53 @@
+# Cloned upstream reference repositories (tracked by pinned commit SHA in DEPENDENCIES.json)
+upstream/
+
+# Local private research archive (deferred subject / employer context)
+3dxPortfolio/
+
+# Python / Node / build caches & local state
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+dist/
+.local/
+.env
+*.log
+
+# Heavy Blender source binaries, backups & HDRIs (reproducible from .py + fetch_cc0_refs.py)
+*.blend
+*.blend1
+*.exr
+*_1k.jpg
+*_1k.png
+
+# Heavy video binaries & raw intermediate render dumps (kept locally in lab archive)
+*.mp4
+*.webm
+experiments/exp01-art-direction/A_monumental/animatic_seq/
+experiments/exp01-art-direction/A_monumental/animatic_keyframes/
+experiments/exp01-art-direction/*/initial.png
+experiments/exp01-art-direction/*/refine1.png
+experiments/exp01-art-direction/blind_review/pair_*/
+experiments/exp02-cinematic-vertical-slice/sources/*.jpg
+experiments/exp02-cinematic-vertical-slice/evidence/first/
+experiments/exp02-cinematic-vertical-slice/evidence/framing/
+experiments/exp02-cinematic-vertical-slice/evidence/final/*.png
+experiments/exp03-generative-media/outputs/flow_cloud/*/
+experiments/exp03-generative-media/outputs/flow_cloud/timeline_*.png
+experiments/exp03-generative-media/outputs/flow_cloud/eye*.png
+experiments/exp03-generative-media/outputs/flow_cloud/fine_eye*.png
+experiments/exp03-generative-media/outputs/wangp_local/*/
+experiments/exp03-generative-media/scrub-demo/evidence/*.png
+experiments/exp03-generative-media/references/S01_start_*
+experiments/exp03-generative-media/references/S02_start_*
+experiments/exp03-generative-media/references/S03_*
+experiments/exp03-generative-media/references/S04_*
+
+# Explicitly keep curated visual evidence & Stillroom distributable assets
+!experiments/exp03-generative-media/outputs/flow_cloud/frames_S01_roomB_v1/
+!experiments/exp03-generative-media/outputs/flow_cloud/frames_S01_roomB_v1/*.png
+!experiments/exp03-generative-media/references/S01_roomB_start.png
+!experiments/exp03-generative-media/references/reference_contact_sheet.png

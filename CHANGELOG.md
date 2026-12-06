@@ -1,0 +1,8 @@
+# Changelog
+
+## v0.1.0 — 2026-12-06 (Initial ChoreoLume Release)
+- Established `choreolume` (`Intelligence in motion.`) from the verified `creative-development-lab` experiments (`Exp 0A`, `Exp 0B`, `Exp 1`, `Exp 2 — Stillroom`, and `Exp 3`).
+- Packaged six project-scoped agent skills under `.agents/skills/`, `creative-pack/CAPABILITY_INDEX.md`, MIT-vendored `image_sanity_check.py`, `blender_mcp_shim.py`, and the verified [threshold-dolly-production-recipe.md](creative-pack/references/threshold-dolly-production-recipe.md).
+- Preserved Blender-to-Veo hybrid workflow, WanGP (`fun_camera_1.3B` INT8) external configuration, and honest quality limitations for `S02`, `S03_v1`/`S03_v2`, and `WanGP`.
+- Removed machine-specific hardcoded paths from reusable scripts (`scripts/choreolume_ctl.py`, `creative-pack/scripts/`, `exp01`, `exp0b`, `exp03/tools/`), redacted private Flow project URLs, and excluded private research notes (`3dxPortfolio/`), caches, `upstream/` clones, `.blend`/HDRI binaries, and heavy `.mp4`/`.webm` outputs.
+- Added machine-readable `DEPENDENCIES.json`, cross-agent `AGENTS.md`, [docs/DOWNSTREAM_INTEGRATION.md](docs/DOWNSTREAM_INTEGRATION.md), and unit tests (`tests/test_choreolume_portability.py`).

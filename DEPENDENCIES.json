@@ -1,0 +1,222 @@
+{
+  "name": "choreolume",
+  "version": "0.1.0",
+  "category": "Agentic Creative Engineering Toolkit",
+  "tagline": "Intelligence in motion.",
+  "core_skills": [
+    "art-direction-planning",
+    "cinematography-camera",
+    "lighting-color-compositing",
+    "blender-production-tech-art",
+    "creative-web-motion",
+    "visual-critic"
+  ],
+  "python_packages": [
+    {
+      "name": "Pillow",
+      "version": ">=10.0",
+      "required_for": "image_sanity_check.py and screenshot tooling",
+      "status": "recommended"
+    },
+    {
+      "name": "numpy",
+      "version": ">=1.26",
+      "required_for": "image_sanity_check.py SSIM and pixel metrics",
+      "status": "recommended"
+    }
+  ],
+  "external_tools": [
+    {
+      "name": "Blender",
+      "tested_version": "5.3.0",
+      "status": "optional",
+      "license": "GPL-3.0-or-later",
+      "discovery": ["BLENDER_EXE env var", "PATH (blender)", "D:/Games/Blender Foundation/Blender 5.3/blender.exe"],
+      "verification_status": "verified_windows_optix_rtx4070",
+      "acquisition": "https://www.blender.org/download/"
+    },
+    {
+      "name": "mcp-for-blender",
+      "tested_version": "addon 2.2 / protocol 18",
+      "upstream_url": "https://github.com/ahujasid/blender-mcp",
+      "status": "optional",
+      "license": "MIT",
+      "acquisition": "uvx mcp-for-blender",
+      "verification_status": "verified_live_mcp"
+    },
+    {
+      "name": "FFmpeg",
+      "tested_version": "9.1-essentials (gyan.dev)",
+      "status": "optional",
+      "license": "LGPL/GPL depending on build (external binary)",
+      "discovery": ["FFMPEG_BIN env var", "PATH (ffmpeg)", "$WANGP_ROOT/ffmpeg_bins/ffmpeg.exe"],
+      "verification_status": "verified_all_intra_and_frame_extraction"
+    },
+    {
+      "name": "WanGP",
+      "upstream_url": "https://github.com/deepbeepmeep/WanGP",
+      "pinned_commit": "5c3d1d9eff572128397cd26bcc5d6adaca38549a",
+      "status": "optional",
+      "license": "WanGP Community License 2.0 (code/app); Alibaba Wan 2.1 Apache-2.0 (model family)",
+      "discovery": ["WANGP_ROOT env var", "C:/ai-tools/WanGP"],
+      "runtime_requirements": {
+        "python": "3.11.0 (isolated .venv)",
+        "torch": "2.10.0+cu130",
+        "wgpkernels": "1.5.1+cu130",
+        "triton_windows": "3.7.1.post27",
+        "mcp_python_sdk": "1.30.0",
+        "tested_gpu": "NVIDIA GeForce RTX 4070 Laptop GPU (8188 MiB VRAM)",
+        "tested_flags": "--profile 4 --attention sdpa --mcp-webui --mcp-async --mcp-allow-read-file-system --offline",
+        "total_external_footprint_gb": 19.25
+      },
+      "tested_model": {
+        "model_type": "fun_camera_1.3B",
+        "quantization": "int8_convrot",
+        "checkpoint_source": "https://huggingface.co/DeepBeepMeep/Wan2.1",
+        "total_weights_gib": 11.06,
+        "checksum_verification": "Verified 13/13 files against HuggingFace LFS SHA-256 OIDs via download_fun_camera_ckpts.py",
+        "checkpoints": [
+          "wan2.1_fun_control_camera_1.3B_int8_convrot.safetensors",
+          "Wan2.1_VAE.safetensors",
+          "Wan2.1_VAE_upscale2x_imageonly_real_v1.safetensors",
+          "umt5-xxl/models_t5_umt5-xxl-enc-quanto_int8.safetensors",
+          "umt5-xxl/tokenizer_config.json",
+          "umt5-xxl/special_tokens_map.json",
+          "umt5-xxl/spiece.model",
+          "umt5-xxl/tokenizer.json",
+          "xlm-roberta-large/models_clip_open-clip-xlm-roberta-large-vit-huge-14-bf16.safetensors",
+          "xlm-roberta-large/tokenizer_config.json",
+          "xlm-roberta-large/special_tokens_map.json",
+          "xlm-roberta-large/sentencepiece.bpe.model",
+          "xlm-roberta-large/tokenizer.json"
+        ],
+        "measured_performance": "S01 zoom_in 848x480 65f in 344.6s warm (4396 MiB sampled); 640x368 49f in 86-125s",
+        "known_limitations": "Start-only (TS); slow axial zoom does not cross doorway threshold; arc_left_45 (S02) wipes curtain and pan_right (S03) smears fluted glass over portrait."
+      },
+      "acquisition": "Clone deepbeepmeep/WanGP at commit 5c3d1d9eff572128397cd26bcc5d6adaca38549a externally, install cu130 venv, then run experiments/exp03-generative-media/tools/download_fun_camera_ckpts.py --ckpts-dir $env:WANGP_ROOT\\ckpts"
+    },
+    {
+      "name": "Google Flow (Veo 3.1 - Lite)",
+      "status": "optional",
+      "license": "Google Flow / Veo Terms of Service (cloud SaaS; outputs retain subtle bottom-right Veo watermark)",
+      "verification_status": "verified_phase1_plus_retake_plus_roomB (50 credits spent across 5 takes @ 10 cr each)"
+    },
+    {
+      "name": "Playwright + Chromium / Node Vite",
+      "tested_version": "Chromium 149.0.7827.55",
+      "status": "optional",
+      "license": "Apache-2.0 (Playwright) / MIT (Vite, Three.js, GSAP upstream note)",
+      "verification_status": "verified_exp0b_exp02_exp03_scrub"
+    }
+  ],
+  "upstream_skill_sources": [
+    {
+      "name": "blender-ai-plugin",
+      "url": "https://github.com/proyecto26/blender-ai-plugin.git",
+      "commit": "2075bdaec0cf5e788dc2be07b5f1d6c1b8e054be",
+      "license": "MIT",
+      "status": "optional_upstream_clone",
+      "role": "Blender script library invoked via creative-pack/scripts/blender_mcp_shim.py",
+      "verification_status": "verified_exp01"
+    },
+    {
+      "name": "brilliant-blender-skill",
+      "url": "https://github.com/HabrielStark/brilliant-blender-skill.git",
+      "commit": "be86c7813c7bb5c10d666888ee72e6d2f3cd0c11",
+      "license": "MIT",
+      "status": "core_imaging_vendored_with_upstream_optional",
+      "role": "Image sanity & SSIM gate (MIT-vendored in creative-pack/scripts/vendor/imaging.py)",
+      "verification_status": "verified_exp0a_to_exp03"
+    },
+    {
+      "name": "cc-blender-skill",
+      "url": "https://github.com/RobLe3/cc-blender-skill.git",
+      "commit": "a2634b588e80265e796aa35f8ab178d75105c2af",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Dual-MCP backend notes",
+      "verification_status": "verified_phase3_2"
+    },
+    {
+      "name": "blender-agent-skills",
+      "url": "https://github.com/oh-ashen-one/blender-agent-skills.git",
+      "commit": "e45ebb2b4ef29eace83572f083daff94c10215a1",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Visual review ledger & staged scene checkpoint patterns",
+      "verification_status": "verified_exp01_exp02"
+    },
+    {
+      "name": "denishumen-cinema-skills",
+      "url": "https://github.com/DenisHumen/cinema-skills.git",
+      "commit": "cb163e2e4f806b8fd64faad5229dc71a7c08a6e1",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Camera framing, lens grammar, lighting fundamentals",
+      "verification_status": "verified_phase3_2"
+    },
+    {
+      "name": "benitoow-cinema-skills",
+      "url": "https://github.com/Benitoow/cinema-skills.git",
+      "commit": "b3d96caaf90729f086ce8bfa96654f40fd98e4e5",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Color script, shot-list, cut-list conventions",
+      "verification_status": "verified_phase3_2"
+    },
+    {
+      "name": "gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills.git",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT (skills); GSAP standard license applies separately in web bundles",
+      "status": "reference_adapted",
+      "role": "ScrollTrigger, timeline, performance guidance",
+      "verification_status": "verified_exp0b"
+    },
+    {
+      "name": "threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills.git",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "WebGL2 shaders, postprocessing, asset pipeline",
+      "verification_status": "verified_exp0b"
+    },
+    {
+      "name": "mengto-skills",
+      "url": "https://github.com/MengTo/skills.git",
+      "commit": "2f8cb46167bec49ee3c4a6ca37972fc065b6b47e",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Editorial chapters, optical lenses, iterative score-to-target",
+      "verification_status": "verified_exp02"
+    },
+    {
+      "name": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "commit": "fd00b34ef636a3b69b82e500b18370664dc9274e",
+      "license": "Apache-2.0",
+      "status": "reference_adapted",
+      "role": "Pure-markdown craft floor and visual critique rubric",
+      "verification_status": "verified_exp02"
+    },
+    {
+      "name": "taste-skills",
+      "url": "https://github.com/dragoon0x/taste-skills.git",
+      "commit": "bb8bf6b8bb0b56160ca34846158286855c6f091d",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Screenshot critique and visual audit rules",
+      "verification_status": "verified_exp0a"
+    },
+    {
+      "name": "3d-web-pack",
+      "url": "https://github.com/skinnye/3d-web-pack.git",
+      "commit": "cabd2213daf6cbcc4a6d371d20dfdba0329cee49",
+      "license": "MIT",
+      "status": "reference_adapted",
+      "role": "Layer separation & performance budgets",
+      "verification_status": "verified_phase3_2"
+    }
+  ]
+}
