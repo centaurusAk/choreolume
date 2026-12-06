@@ -1,0 +1,38 @@
+[
+  {
+    "model_type": "ti2v_2_2",
+    "prompt": "Slow, steady architectural dolly-in forward through the dark stone and oxblood doorway toward the oak worktable and vintage brass-and-mahogany bellows camera. Gentle diagonal morning light beams drift with tiny airborne dust motes. Doors and stone masonry remain structurally rigid; zero text, zero camera shake, natural optical depth of field settling onto the brass lens.",
+    "image_start": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S01_start_stillroom_threshold.png",
+    "image_prompt_type": "S",
+    "resolution": "832x480",
+    "video_length": 65,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "flow_shift": 5.0,
+    "output_filename": "S01_ti2v_2_2"
+  },
+  {
+    "model_type": "ti2v_2_2",
+    "prompt": "Preserving the authentic Prussian-blue cyanotype print tone and grain, execute a very slow, subtle rightward parallax drift as gentle daylight filters through the sloping white studio skylight curtain, softly swaying the sheer fabric edge while illuminating faint dust particles above the empty draped chair and wooden bellows camera. Keep architectural mantelpiece, chair, and camera geometry faithful without adding people or text.",
+    "image_start": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S02_start_studio_daylight.png",
+    "image_prompt_type": "S",
+    "resolution": "832x480",
+    "video_length": 65,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "flow_shift": 5.0,
+    "output_filename": "S02_ti2v_2_2"
+  },
+  {
+    "model_type": "ti2v_2_2",
+    "prompt": "Slow, poised lateral camera truck rightward accompanied by a gentle rack focus past the foreground fluted glass panel and brass trim, revealing the poised silver-haired woman in a dark tailored coat cleanly from behind the refractive ribs in natural ivory daylight gallery light. Preserve facial identity, calm neutral expression, coat wool texture, and warm architectural stillness; zero sudden warping, zero text.",
+    "image_start": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S03_start_optical_portrait.png",
+    "image_prompt_type": "S",
+    "resolution": "832x480",
+    "video_length": 65,
+    "num_inference_steps": 30,
+    "guidance_scale": 5.0,
+    "flow_shift": 5.0,
+    "output_filename": "S03_ti2v_2_2"
+  }
+]

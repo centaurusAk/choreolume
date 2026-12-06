@@ -1,0 +1,29 @@
+{
+  "provider": "Google Flow (labs.google/fx/tools/flow)",
+  "status": "ready_for_user_auth_and_confirmation",
+  "browser_check_note": "https://flow.google.com/about loaded cleanly; Google account sign-in blocked at protected accounts.google.com boundary.",
+  "budget": {
+    "model": "Veo 3.1 Lite",
+    "resolution": "720p",
+    "aspect_ratio": "16:9",
+    "documented_credits_per_output": 10,
+    "progressive_phase1_outputs": 3,
+    "progressive_phase1_credits": 30,
+    "expanded_batch_outputs": 9,
+    "expanded_batch_credits": 90,
+    "refinement_reserve_credits": 60,
+    "max_approved_ceiling_credits": 150
+  },
+  "persistent_instructions": "Stay strictly anchored to the supplied start frame architectural geometry, wardrobe, face structure, and colour palette (deep oxblood, ivory stone, cyanotype blue, matte wool, brushed brass). Execute slow, controlled, tripod/dolly-stabilised cinematography with zero handheld jitter, zero morphing text or logos, zero hallucinated bystanders, and smooth motion continuity.",
+  "batch_items": [
+    {"id": "S01_v1", "shot_id": "S01", "start_image": "../references/S01_start_stillroom_threshold.png", "duration_s": 4, "variant_focus": "Pure straight axial dolly-in"},
+    {"id": "S01_v2", "shot_id": "S01", "start_image": "../references/S01_start_stillroom_threshold.png", "duration_s": 4, "variant_focus": "Warmer golden morning light shaft across camera bellows"},
+    {"id": "S01_v3", "shot_id": "S01", "start_image": "../references/S01_start_stillroom_threshold.png", "duration_s": 4, "variant_focus": "Closer oxblood doorway foreground edge wipe-left"},
+    {"id": "S02_v1", "shot_id": "S02", "start_image": "../references/S02_start_studio_daylight.png", "duration_s": 6, "variant_focus": "Subtle rightward parallax + gentle skylight curtain breath"},
+    {"id": "S02_v2", "shot_id": "S02", "start_image": "../references/S02_start_studio_daylight.png", "duration_s": 6, "variant_focus": "Locked-off camera with shifting skylight rays and dust motes"},
+    {"id": "S02_v3", "shot_id": "S02", "start_image": "../references/S02_start_studio_daylight.png", "duration_s": 6, "variant_focus": "Gentle diagonal push-in toward draped chair and mantelpiece"},
+    {"id": "S03_v1", "shot_id": "S03", "start_image": "../references/S03_start_optical_portrait.png", "duration_s": 6, "variant_focus": "Slow lateral truck right + gentle rack focus past fluted glass"},
+    {"id": "S03_v2", "shot_id": "S03", "start_image": "../references/S03_start_optical_portrait.png", "duration_s": 6, "variant_focus": "Near-locked camera shifting focus from glass ribs to portrait"},
+    {"id": "S03_v3", "shot_id": "S03", "start_image": "../references/S03_start_optical_portrait.png", "duration_s": 6, "variant_focus": "Push-in past glass edge to calm medium close-up with left copy margin"}
+  ]
+}

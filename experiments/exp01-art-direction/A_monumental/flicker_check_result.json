@@ -1,0 +1,771 @@
+{
+  "verdict": "flicker",
+  "events": [
+    {
+      "frame": 24,
+      "file": "seq_0025.png",
+      "kind": "local",
+      "mean_deviation": 0.07719,
+      "region_px": [
+        16,
+        288,
+        32,
+        352
+      ],
+      "blocks_flagged": 4,
+      "blocks_measured": 727,
+      "dropout_cells": 0,
+      "cell_px": 8,
+      "blocks": [
+        [
+          16,
+          288,
+          0.07112
+        ],
+        [
+          16,
+          304,
+          0.06664
+        ],
+        [
+          16,
+          320,
+          0.05975
+        ],
+        [
+          16,
+          336,
+          0.11127
+        ]
+      ]
+    },
+    {
+      "frame": 27,
+      "file": "seq_0028.png",
+      "kind": "local",
+      "mean_deviation": 0.10601,
+      "region_px": [
+        32,
+        16,
+        48,
+        64
+      ],
+      "blocks_flagged": 2,
+      "blocks_measured": 745,
+      "dropout_cells": 0,
+      "cell_px": 8,
+      "blocks": [
+        [
+          32,
+          16,
+          0.10727
+        ],
+        [
+          32,
+          48,
+          0.10474
+        ]
+      ]
+    },
+    {
+      "frame": 28,
+      "file": "seq_0029.png",
+      "kind": "local",
+      "mean_deviation": 0.05876,
+      "region_px": [
+        0,
+        0,
+        16,
+        64
+      ],
+      "blocks_flagged": 4,
+      "blocks_measured": 745,
+      "dropout_cells": 0,
+      "cell_px": 8,
+      "blocks": [
+        [
+          0,
+          0,
+          0.06151
+        ],
+        [
+          0,
+          16,
+          0.05751
+        ],
+        [
+          0,
+          32,
+          0.05814
+        ],
+        [
+          0,
+          48,
+          0.05788
+        ]
+      ]
+    },
+    {
+      "frame": 29,
+      "file": "seq_0030.png",
+      "kind": "local",
+      "mean_deviation": 0.10736,
+      "region_px": [
+        0,
+        0,
+        16,
+        64
+      ],
+      "blocks_flagged": 4,
+      "blocks_measured": 755,
+      "dropout_cells": 0,
+      "cell_px": 8,
+      "blocks": [
+        [
+          0,
+          0,
+          0.10636
+        ],
+        [
+          0,
+          16,
+          0.10915
+        ],
+        [
+          0,
+          32,
+          0.10611
+        ],
+        [
+          0,
+          48,
+          0.10784
+        ]
+      ]
+    }
+  ],
+  "unconfirmed_events": [],
+  "unmeasured_frames": [],
+  "frames": 48,
+  "evaluated_frames": 46,
+  "scale": 1,
+  "block_px": 16,
+  "max_motion_px": 24,
+  "dropout_search_px": 8,
+  "cell_px": 8,
+  "scaled_defaults": [
+    "block",
+    "max_motion_px"
+  ],
+  "flicker_threshold": 0.03,
+  "measured_blocks": 35548,
+  "total_blocks": 42320,
+  "measured_share": 0.84,
+  "not_measured": {
+    "blocks": 6772,
+    "high_residual": 1878,
+    "ambiguous": 27719
+  },
+  "ambiguous_ranged": 22825,
+  "per_frame": [
+    {
+      "frame": 1,
+      "file": "seq_0002.png",
+      "measured": 819,
+      "not_measured": {
+        "high_residual": 11,
+        "ambiguous": 448
+      },
+      "ambiguous_ranged": 358,
+      "blocks": 920,
+      "max_abs_dev": 0.01478,
+      "measured_share": 0.8902
+    },
+    {
+      "frame": 2,
+      "file": "seq_0003.png",
+      "measured": 814,
+      "not_measured": {
+        "high_residual": 14,
+        "ambiguous": 480
+      },
+      "ambiguous_ranged": 388,
+      "blocks": 920,
+      "max_abs_dev": 0.01597,
+      "measured_share": 0.8848
+    },
+    {
+      "frame": 3,
+      "file": "seq_0004.png",
+      "measured": 808,
+      "not_measured": {
+        "high_residual": 25,
+        "ambiguous": 478
+      },
+      "ambiguous_ranged": 391,
+      "blocks": 920,
+      "max_abs_dev": 0.01192,
+      "measured_share": 0.8783
+    },
+    {
+      "frame": 4,
+      "file": "seq_0005.png",
+      "measured": 785,
+      "not_measured": {
+        "high_residual": 46,
+        "ambiguous": 503
+      },
+      "ambiguous_ranged": 414,
+      "blocks": 920,
+      "max_abs_dev": 0.03129,
+      "measured_share": 0.8533
+    },
+    {
+      "frame": 5,
+      "file": "seq_0006.png",
+      "measured": 760,
+      "not_measured": {
+        "high_residual": 55,
+        "ambiguous": 528
+      },
+      "ambiguous_ranged": 423,
+      "blocks": 920,
+      "max_abs_dev": 0.00623,
+      "measured_share": 0.8261
+    },
+    {
+      "frame": 6,
+      "file": "seq_0007.png",
+      "measured": 772,
+      "not_measured": {
+        "high_residual": 53,
+        "ambiguous": 525
+      },
+      "ambiguous_ranged": 430,
+      "blocks": 920,
+      "max_abs_dev": 0.01397,
+      "measured_share": 0.8391
+    },
+    {
+      "frame": 7,
+      "file": "seq_0008.png",
+      "measured": 744,
+      "not_measured": {
+        "high_residual": 72,
+        "ambiguous": 549
+      },
+      "ambiguous_ranged": 445,
+      "blocks": 920,
+      "max_abs_dev": 0.30976,
+      "measured_share": 0.8087
+    },
+    {
+      "frame": 8,
+      "file": "seq_0009.png",
+      "measured": 673,
+      "not_measured": {
+        "high_residual": 151,
+        "ambiguous": 519
+      },
+      "ambiguous_ranged": 423,
+      "blocks": 920,
+      "max_abs_dev": 0.29078,
+      "measured_share": 0.7315
+    },
+    {
+      "frame": 9,
+      "file": "seq_0010.png",
+      "measured": 661,
+      "not_measured": {
+        "high_residual": 160,
+        "ambiguous": 576
+      },
+      "ambiguous_ranged": 477,
+      "blocks": 920,
+      "max_abs_dev": 0.30544,
+      "measured_share": 0.7185
+    },
+    {
+      "frame": 10,
+      "file": "seq_0011.png",
+      "measured": 672,
+      "not_measured": {
+        "high_residual": 141,
+        "ambiguous": 563
+      },
+      "ambiguous_ranged": 456,
+      "blocks": 920,
+      "max_abs_dev": 0.27944,
+      "measured_share": 0.7304
+    },
+    {
+      "frame": 11,
+      "file": "seq_0012.png",
+      "measured": 719,
+      "not_measured": {
+        "high_residual": 101,
+        "ambiguous": 607
+      },
+      "ambiguous_ranged": 507,
+      "blocks": 920,
+      "max_abs_dev": 0.28863,
+      "measured_share": 0.7815
+    },
+    {
+      "frame": 12,
+      "file": "seq_0013.png",
+      "measured": 748,
+      "not_measured": {
+        "high_residual": 72,
+        "ambiguous": 608
+      },
+      "ambiguous_ranged": 508,
+      "blocks": 920,
+      "max_abs_dev": 0.2311,
+      "measured_share": 0.813
+    },
+    {
+      "frame": 13,
+      "file": "seq_0014.png",
+      "measured": 775,
+      "not_measured": {
+        "high_residual": 38,
+        "ambiguous": 616
+      },
+      "ambiguous_ranged": 509,
+      "blocks": 920,
+      "max_abs_dev": 0.24507,
+      "measured_share": 0.8424
+    },
+    {
+      "frame": 14,
+      "file": "seq_0015.png",
+      "measured": 785,
+      "not_measured": {
+        "high_residual": 31,
+        "ambiguous": 621
+      },
+      "ambiguous_ranged": 517,
+      "blocks": 920,
+      "max_abs_dev": 0.00921,
+      "measured_share": 0.8533
+    },
+    {
+      "frame": 15,
+      "file": "seq_0016.png",
+      "measured": 796,
+      "not_measured": {
+        "high_residual": 20,
+        "ambiguous": 635
+      },
+      "ambiguous_ranged": 531,
+      "blocks": 920,
+      "max_abs_dev": 0.01181,
+      "measured_share": 0.8652
+    },
+    {
+      "frame": 16,
+      "file": "seq_0017.png",
+      "measured": 787,
+      "not_measured": {
+        "high_residual": 24,
+        "ambiguous": 629
+      },
+      "ambiguous_ranged": 520,
+      "blocks": 920,
+      "max_abs_dev": 0.01611,
+      "measured_share": 0.8554
+    },
+    {
+      "frame": 17,
+      "file": "seq_0018.png",
+      "measured": 783,
+      "not_measured": {
+        "high_residual": 36,
+        "ambiguous": 658
+      },
+      "ambiguous_ranged": 557,
+      "blocks": 920,
+      "max_abs_dev": 0.03298,
+      "measured_share": 0.8511
+    },
+    {
+      "frame": 18,
+      "file": "seq_0019.png",
+      "measured": 779,
+      "not_measured": {
+        "high_residual": 38,
+        "ambiguous": 621
+      },
+      "ambiguous_ranged": 518,
+      "blocks": 920,
+      "max_abs_dev": 0.0124,
+      "measured_share": 0.8467
+    },
+    {
+      "frame": 19,
+      "file": "seq_0020.png",
+      "measured": 771,
+      "not_measured": {
+        "high_residual": 43,
+        "ambiguous": 633
+      },
+      "ambiguous_ranged": 527,
+      "blocks": 920,
+      "max_abs_dev": 0.0374,
+      "measured_share": 0.838
+    },
+    {
+      "frame": 20,
+      "file": "seq_0021.png",
+      "measured": 798,
+      "not_measured": {
+        "high_residual": 24,
+        "ambiguous": 664
+      },
+      "ambiguous_ranged": 566,
+      "blocks": 920,
+      "max_abs_dev": 0.02383,
+      "measured_share": 0.8674
+    },
+    {
+      "frame": 21,
+      "file": "seq_0022.png",
+      "measured": 774,
+      "not_measured": {
+        "high_residual": 43,
+        "ambiguous": 678
+      },
+      "ambiguous_ranged": 575,
+      "blocks": 920,
+      "max_abs_dev": 0.06349,
+      "measured_share": 0.8413
+    },
+    {
+      "frame": 22,
+      "file": "seq_0023.png",
+      "measured": 758,
+      "not_measured": {
+        "high_residual": 52,
+        "ambiguous": 634
+      },
+      "ambiguous_ranged": 524,
+      "blocks": 920,
+      "max_abs_dev": 0.00949,
+      "measured_share": 0.8239
+    },
+    {
+      "frame": 23,
+      "file": "seq_0024.png",
+      "measured": 756,
+      "not_measured": {
+        "high_residual": 54,
+        "ambiguous": 641
+      },
+      "ambiguous_ranged": 531,
+      "blocks": 920,
+      "max_abs_dev": 0.08348,
+      "measured_share": 0.8217
+    },
+    {
+      "frame": 24,
+      "file": "seq_0025.png",
+      "measured": 727,
+      "not_measured": {
+        "high_residual": 66,
+        "ambiguous": 681
+      },
+      "ambiguous_ranged": 554,
+      "blocks": 920,
+      "max_abs_dev": 0.11127,
+      "measured_share": 0.7902
+    },
+    {
+      "frame": 25,
+      "file": "seq_0026.png",
+      "measured": 710,
+      "not_measured": {
+        "high_residual": 84,
+        "ambiguous": 684
+      },
+      "ambiguous_ranged": 558,
+      "blocks": 920,
+      "max_abs_dev": 0.13343,
+      "measured_share": 0.7717
+    },
+    {
+      "frame": 26,
+      "file": "seq_0027.png",
+      "measured": 735,
+      "not_measured": {
+        "high_residual": 58,
+        "ambiguous": 666
+      },
+      "ambiguous_ranged": 539,
+      "blocks": 920,
+      "max_abs_dev": 0.10913,
+      "measured_share": 0.7989
+    },
+    {
+      "frame": 27,
+      "file": "seq_0028.png",
+      "measured": 745,
+      "not_measured": {
+        "high_residual": 50,
+        "ambiguous": 673
+      },
+      "ambiguous_ranged": 548,
+      "blocks": 920,
+      "max_abs_dev": 0.11815,
+      "measured_share": 0.8098
+    },
+    {
+      "frame": 28,
+      "file": "seq_0029.png",
+      "measured": 745,
+      "not_measured": {
+        "high_residual": 50,
+        "ambiguous": 667
+      },
+      "ambiguous_ranged": 542,
+      "blocks": 920,
+      "max_abs_dev": 0.13029,
+      "measured_share": 0.8098
+    },
+    {
+      "frame": 29,
+      "file": "seq_0030.png",
+      "measured": 755,
+      "not_measured": {
+        "high_residual": 48,
+        "ambiguous": 634
+      },
+      "ambiguous_ranged": 517,
+      "blocks": 920,
+      "max_abs_dev": 0.12888,
+      "measured_share": 0.8207
+    },
+    {
+      "frame": 30,
+      "file": "seq_0031.png",
+      "measured": 756,
+      "not_measured": {
+        "high_residual": 38,
+        "ambiguous": 646
+      },
+      "ambiguous_ranged": 520,
+      "blocks": 920,
+      "max_abs_dev": 0.11792,
+      "measured_share": 0.8217
+    },
+    {
+      "frame": 31,
+      "file": "seq_0032.png",
+      "measured": 780,
+      "not_measured": {
+        "high_residual": 21,
+        "ambiguous": 618
+      },
+      "ambiguous_ranged": 499,
+      "blocks": 920,
+      "max_abs_dev": 0.01528,
+      "measured_share": 0.8478
+    },
+    {
+      "frame": 32,
+      "file": "seq_0033.png",
+      "measured": 800,
+      "not_measured": {
+        "high_residual": 12,
+        "ambiguous": 612
+      },
+      "ambiguous_ranged": 504,
+      "blocks": 920,
+      "max_abs_dev": 0.01015,
+      "measured_share": 0.8696
+    },
+    {
+      "frame": 33,
+      "file": "seq_0034.png",
+      "measured": 817,
+      "not_measured": {
+        "high_residual": 0,
+        "ambiguous": 594
+      },
+      "ambiguous_ranged": 491,
+      "blocks": 920,
+      "max_abs_dev": 0.00629,
+      "measured_share": 0.888
+    },
+    {
+      "frame": 34,
+      "file": "seq_0035.png",
+      "measured": 815,
+      "not_measured": {
+        "high_residual": 2,
+        "ambiguous": 559
+      },
+      "ambiguous_ranged": 456,
+      "blocks": 920,
+      "max_abs_dev": 0.01251,
+      "measured_share": 0.8859
+    },
+    {
+      "frame": 35,
+      "file": "seq_0036.png",
+      "measured": 818,
+      "not_measured": {
+        "high_residual": 2,
+        "ambiguous": 551
+      },
+      "ambiguous_ranged": 451,
+      "blocks": 920,
+      "max_abs_dev": 0.01374,
+      "measured_share": 0.8891
+    },
+    {
+      "frame": 36,
+      "file": "seq_0037.png",
+      "measured": 817,
+      "not_measured": {
+        "high_residual": 0,
+        "ambiguous": 597
+      },
+      "ambiguous_ranged": 494,
+      "blocks": 920,
+      "max_abs_dev": 0.0167,
+      "measured_share": 0.888
+    },
+    {
+      "frame": 37,
+      "file": "seq_0038.png",
+      "measured": 812,
+      "not_measured": {
+        "high_residual": 0,
+        "ambiguous": 606
+      },
+      "ambiguous_ranged": 498,
+      "blocks": 920,
+      "max_abs_dev": 0.00992,
+      "measured_share": 0.8826
+    },
+    {
+      "frame": 38,
+      "file": "seq_0039.png",
+      "measured": 809,
+      "not_measured": {
+        "high_residual": 3,
+        "ambiguous": 601
+      },
+      "ambiguous_ranged": 493,
+      "blocks": 920,
+      "max_abs_dev": 0.01359,
+      "measured_share": 0.8793
+    },
+    {
+      "frame": 39,
+      "file": "seq_0040.png",
+      "measured": 795,
+      "not_measured": {
+        "high_residual": 10,
+        "ambiguous": 599
+      },
+      "ambiguous_ranged": 484,
+      "blocks": 920,
+      "max_abs_dev": 0.01724,
+      "measured_share": 0.8641
+    },
+    {
+      "frame": 40,
+      "file": "seq_0041.png",
+      "measured": 793,
+      "not_measured": {
+        "high_residual": 13,
+        "ambiguous": 625
+      },
+      "ambiguous_ranged": 511,
+      "blocks": 920,
+      "max_abs_dev": 0.011,
+      "measured_share": 0.862
+    },
+    {
+      "frame": 41,
+      "file": "seq_0042.png",
+      "measured": 779,
+      "not_measured": {
+        "high_residual": 32,
+        "ambiguous": 611
+      },
+      "ambiguous_ranged": 502,
+      "blocks": 920,
+      "max_abs_dev": 0.00844,
+      "measured_share": 0.8467
+    },
+    {
+      "frame": 42,
+      "file": "seq_0043.png",
+      "measured": 781,
+      "not_measured": {
+        "high_residual": 28,
+        "ambiguous": 635
+      },
+      "ambiguous_ranged": 524,
+      "blocks": 920,
+      "max_abs_dev": 0.00637,
+      "measured_share": 0.8489
+    },
+    {
+      "frame": 43,
+      "file": "seq_0044.png",
+      "measured": 794,
+      "not_measured": {
+        "high_residual": 25,
+        "ambiguous": 637
+      },
+      "ambiguous_ranged": 536,
+      "blocks": 920,
+      "max_abs_dev": 0.00738,
+      "measured_share": 0.863
+    },
+    {
+      "frame": 44,
+      "file": "seq_0045.png",
+      "measured": 814,
+      "not_measured": {
+        "high_residual": 3,
+        "ambiguous": 632
+      },
+      "ambiguous_ranged": 529,
+      "blocks": 920,
+      "max_abs_dev": 0.00738,
+      "measured_share": 0.8848
+    },
+    {
+      "frame": 45,
+      "file": "seq_0046.png",
+      "measured": 808,
+      "not_measured": {
+        "high_residual": 13,
+        "ambiguous": 598
+      },
+      "ambiguous_ranged": 499,
+      "blocks": 920,
+      "max_abs_dev": 0.00704,
+      "measured_share": 0.8783
+    },
+    {
+      "frame": 46,
+      "file": "seq_0047.png",
+      "measured": 806,
+      "not_measured": {
+        "high_residual": 16,
+        "ambiguous": 579
+      },
+      "ambiguous_ranged": 481,
+      "blocks": 920,
+      "max_abs_dev": 0.00569,
+      "measured_share": 0.8761
+    }
+  ],
+  "domain": "motion up to 24px per frame in x and y between consecutive frames; blocks outside it, ambiguous matches and occlusions are not_measured, never counted as a pass"
+}

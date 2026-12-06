@@ -1,0 +1,52 @@
+{
+  "timestamp_local": "2026-12-06T01:55:00+05:30",
+  "os": "Windows",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_total_mib": 8188,
+    "vram_used_idle_mib": 4317,
+    "vram_free_idle_mib": 3871,
+    "driver_version": "591.59",
+    "driver_cuda_version": "13.1"
+  },
+  "system_ram": {
+    "total_gb": 31.69,
+    "free_gb": 12.0
+  },
+  "storage_nvme": {
+    "model": "SKHynix_HFS001TEJ9X115N NVMe",
+    "C_free_gb": 212.52,
+    "D_free_gb": 108.87
+  },
+  "python_and_toolchains": {
+    "system_python": "3.11.0",
+    "system_torch": "2.11.0+cpu (CUDA: False)",
+    "uv": "0.13.13",
+    "git": "installed",
+    "blender_cli": "5.3.0 (D:/Games/Blender Foundation/Blender 5.3/blender.exe)",
+    "blender_mcp": "protocol 18, addon 2.2, media/generators/libraries=off"
+  },
+  "existing_local_video_backends": {
+    "WanGP": "none previously; pinned source now at C:/ai-tools/WanGP (commit 5c3d1d9eff572128397cd26bcc5d6adaca38549a)",
+    "ComfyUI": false,
+    "FramePack": false,
+    "hf_hub_cache": false
+  },
+  "selected_local_candidate": {
+    "model_id": "fun_camera_1.3B",
+    "model_name": "Wan2.1 Fun Control-Camera 1.3B (INT8 ConvRot)",
+    "license": "WanGP Community License 2.0 (tooling; internal/evaluation/client-production allowed, Restricted Commercialization of WanGP itself prohibited) + Apache-2.0 base Wan 2.1 weights",
+    "checkpoint_sizes_gb": {
+      "wan2.1_fun_control_camera_1.3B_int8_convrot.safetensors": 1.59,
+      "models_t5_umt5-xxl-enc-quanto_int8.safetensors": 6.27,
+      "models_clip_open-clip-xlm-roberta-large-vit-huge-14-bf16.safetensors": 2.22,
+      "Wan2.1_VAE.safetensors": 0.47,
+      "Wan2.1_VAE_upscale2x_imageonly_real_v1.safetensors": 0.47
+    },
+    "total_model_download_gb": 11.02,
+    "estimated_venv_runtime_gb": 6.5,
+    "total_storage_requested_gb": 17.52,
+    "weights_downloaded": false,
+    "awaiting_user_storage_approval": true
+  }
+}

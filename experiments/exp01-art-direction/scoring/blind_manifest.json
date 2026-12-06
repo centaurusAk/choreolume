@@ -1,0 +1,22 @@
+{
+  "seed": 20261206,
+  "pairs": {
+    "pair_A": {
+      "cand_1.png": "final",
+      "cand_2.png": "initial"
+    },
+    "pair_B": {
+      "cand_1.png": "initial",
+      "cand_2.png": "final"
+    },
+    "pair_C": {
+      "cand_1.png": "initial",
+      "cand_2.png": "final"
+    }
+  },
+  "overall_concepts": {
+    "concept_1.png": "A",
+    "concept_2.png": "B",
+    "concept_3.png": "C"
+  }
+}

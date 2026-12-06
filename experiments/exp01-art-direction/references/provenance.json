@@ -1,0 +1,74 @@
+[
+  {
+    "direction": "A_monumental",
+    "kind": "hdri",
+    "slug": "studio_small_09",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/studio_small_09",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\ref_hdri_studio_small_09.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\studio_small_09_1k.exr"
+    ]
+  },
+  {
+    "direction": "A_monumental",
+    "kind": "texture",
+    "slug": "concrete_layers_02",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/concrete_layers_02",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\ref_texture_concrete_layers_02.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\concrete_layers_02_Diffuse_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\concrete_layers_02_Rough_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\A_monumental\\concrete_layers_02_nor_gl_1k.jpg"
+    ]
+  },
+  {
+    "direction": "B_editorial",
+    "kind": "hdri",
+    "slug": "brown_photostudio_02",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/brown_photostudio_02",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\ref_hdri_brown_photostudio_02.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\brown_photostudio_02_1k.exr"
+    ]
+  },
+  {
+    "direction": "B_editorial",
+    "kind": "texture",
+    "slug": "plastered_wall_04",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/plastered_wall_04",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\ref_texture_plastered_wall_04.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\plastered_wall_04_Diffuse_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\plastered_wall_04_Rough_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\B_editorial\\plastered_wall_04_nor_gl_1k.jpg"
+    ]
+  },
+  {
+    "direction": "C_optical",
+    "kind": "hdri",
+    "slug": "studio_small_08",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/studio_small_08",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\ref_hdri_studio_small_08.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\studio_small_08_1k.exr"
+    ]
+  },
+  {
+    "direction": "C_optical",
+    "kind": "texture",
+    "slug": "metal_plate",
+    "license": "CC0 1.0 Universal (Poly Haven)",
+    "source_url": "https://polyhaven.com/a/metal_plate",
+    "thumbnail": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\ref_texture_metal_plate.png",
+    "files": [
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\metal_plate_Diffuse_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\metal_plate_Rough_1k.jpg",
+      "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp01-art-direction\\references\\C_optical\\metal_plate_nor_gl_1k.jpg"
+    ]
+  }
+]

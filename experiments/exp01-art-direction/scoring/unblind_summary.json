@@ -1,0 +1,44 @@
+{
+  "seed": 20261206,
+  "blind_reviewer_conversation": "ed16ac84-7f46-4bb8-b940-9a79ebc02000",
+  "pair_verdicts": {
+    "pair_A": {
+      "winner_blind": "cand_1",
+      "winner_actual": "final",
+      "confidence": "high",
+      "improved_over_initial": true
+    },
+    "pair_B": {
+      "winner_blind": "cand_2",
+      "winner_actual": "final",
+      "confidence": "high",
+      "improved_over_initial": true
+    },
+    "pair_C": {
+      "winner_blind": "cand_2",
+      "winner_actual": "final",
+      "confidence": "high",
+      "improved_over_initial": true
+    }
+  },
+  "overall_concept_ranking": [
+    {
+      "rank": 1,
+      "blind_id": "concept_1.png",
+      "actual_direction": "A_monumental",
+      "title": "Monumental Cinema"
+    },
+    {
+      "rank": 2,
+      "blind_id": "concept_3.png",
+      "actual_direction": "C_optical",
+      "title": "Optical Abstraction"
+    },
+    {
+      "rank": 3,
+      "blind_id": "concept_2.png",
+      "actual_direction": "B_editorial",
+      "title": "Editorial Sophistication"
+    }
+  ]
+}

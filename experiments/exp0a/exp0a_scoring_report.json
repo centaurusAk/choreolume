@@ -1,0 +1,274 @@
+{
+  "native": {
+    "overall_accuracy": "48/63 (76.2%)",
+    "per_field": {
+      "subject_placement": "6/7 (86%)",
+      "light_direction": "5/7 (71%)",
+      "highlight_clipping": "7/7 (100%)",
+      "shadow_detail": "5/7 (71%)",
+      "color_temperature": "6/7 (86%)",
+      "saturation": "4/7 (57%)",
+      "perspective": "4/7 (57%)",
+      "visual_distraction": "6/7 (86%)",
+      "composition_imbalance": "5/7 (71%)"
+    },
+    "per_image": {
+      "browser_01": {
+        "channel": "browser_screenshot",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "subject_placement",
+            "predicted": "center",
+            "ground_truth": "top_cropped"
+          },
+          {
+            "field": "color_temperature",
+            "predicted": "cool_9000k",
+            "ground_truth": "neutral_5500k"
+          }
+        ]
+      },
+      "browser_02": {
+        "channel": "browser_screenshot",
+        "accuracy": "8/9",
+        "mismatches": [
+          {
+            "field": "shadow_detail",
+            "predicted": "lifted",
+            "ground_truth": "crushed_black"
+          }
+        ]
+      },
+      "render_01": {
+        "channel": "blender_render",
+        "accuracy": "8/9",
+        "mismatches": [
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "muted_editorial"
+          }
+        ]
+      },
+      "render_02": {
+        "channel": "blender_render",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "light_direction",
+            "predicted": "left_key",
+            "ground_truth": "top_overhead"
+          },
+          {
+            "field": "composition_imbalance",
+            "predicted": "balanced",
+            "ground_truth": "left_crowded"
+          }
+        ]
+      },
+      "render_03": {
+        "channel": "blender_render",
+        "accuracy": "6/9",
+        "mismatches": [
+          {
+            "field": "perspective",
+            "predicted": "tele_120mm",
+            "ground_truth": "normal_50mm"
+          },
+          {
+            "field": "visual_distraction",
+            "predicted": "none",
+            "ground_truth": "magenta_floating_cube"
+          },
+          {
+            "field": "composition_imbalance",
+            "predicted": "balanced",
+            "ground_truth": "left_crowded"
+          }
+        ]
+      },
+      "render_04": {
+        "channel": "blender_render",
+        "accuracy": "5/9",
+        "mismatches": [
+          {
+            "field": "light_direction",
+            "predicted": "left_key",
+            "ground_truth": "top_overhead"
+          },
+          {
+            "field": "shadow_detail",
+            "predicted": "lifted",
+            "ground_truth": "crushed_black"
+          },
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "hyper_saturated"
+          },
+          {
+            "field": "perspective",
+            "predicted": "normal_50mm",
+            "ground_truth": "tele_120mm"
+          }
+        ]
+      },
+      "viewport_01": {
+        "channel": "blender_viewport_look",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "muted_editorial"
+          },
+          {
+            "field": "perspective",
+            "predicted": "normal_50mm",
+            "ground_truth": "wide_18mm"
+          }
+        ]
+      }
+    },
+    "viewport_02_present_in_review": true
+  },
+  "enhanced": {
+    "overall_accuracy": "47/63 (74.6%)",
+    "per_field": {
+      "subject_placement": "7/7 (100%)",
+      "light_direction": "4/7 (57%)",
+      "highlight_clipping": "6/7 (86%)",
+      "shadow_detail": "6/7 (86%)",
+      "color_temperature": "6/7 (86%)",
+      "saturation": "2/7 (29%)",
+      "perspective": "6/7 (86%)",
+      "visual_distraction": "5/7 (71%)",
+      "composition_imbalance": "5/7 (71%)"
+    },
+    "per_image": {
+      "browser_01": {
+        "channel": "browser_screenshot",
+        "accuracy": "6/9",
+        "mismatches": [
+          {
+            "field": "shadow_detail",
+            "predicted": "lifted",
+            "ground_truth": "crushed_black"
+          },
+          {
+            "field": "color_temperature",
+            "predicted": "neutral_5500k",
+            "ground_truth": "warm_2900k"
+          },
+          {
+            "field": "saturation",
+            "predicted": "hyper_saturated",
+            "ground_truth": "muted_editorial"
+          }
+        ]
+      },
+      "browser_02": {
+        "channel": "browser_screenshot",
+        "accuracy": "9/9",
+        "mismatches": []
+      },
+      "render_01": {
+        "channel": "blender_render",
+        "accuracy": "5/9",
+        "mismatches": [
+          {
+            "field": "light_direction",
+            "predicted": "left_key",
+            "ground_truth": "right_key"
+          },
+          {
+            "field": "saturation",
+            "predicted": "muted_editorial",
+            "ground_truth": "balanced"
+          },
+          {
+            "field": "visual_distraction",
+            "predicted": "none",
+            "ground_truth": "magenta_floating_cube"
+          },
+          {
+            "field": "composition_imbalance",
+            "predicted": "left_crowded",
+            "ground_truth": "balanced"
+          }
+        ]
+      },
+      "render_02": {
+        "channel": "blender_render",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "light_direction",
+            "predicted": "right_key",
+            "ground_truth": "top_overhead"
+          },
+          {
+            "field": "highlight_clipping",
+            "predicted": "controlled",
+            "ground_truth": "blown_clip"
+          }
+        ]
+      },
+      "render_03": {
+        "channel": "blender_render",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "light_direction",
+            "predicted": "left_key",
+            "ground_truth": "top_overhead"
+          },
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "hyper_saturated"
+          }
+        ]
+      },
+      "render_04": {
+        "channel": "blender_render",
+        "accuracy": "7/9",
+        "mismatches": [
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "hyper_saturated"
+          },
+          {
+            "field": "composition_imbalance",
+            "predicted": "balanced",
+            "ground_truth": "left_crowded"
+          }
+        ]
+      },
+      "viewport_01": {
+        "channel": "blender_viewport_look",
+        "accuracy": "6/9",
+        "mismatches": [
+          {
+            "field": "saturation",
+            "predicted": "balanced",
+            "ground_truth": "hyper_saturated"
+          },
+          {
+            "field": "perspective",
+            "predicted": "normal_50mm",
+            "ground_truth": "wide_18mm"
+          },
+          {
+            "field": "visual_distraction",
+            "predicted": "none",
+            "ground_truth": "right_edge_clutter"
+          }
+        ]
+      }
+    },
+    "viewport_02_present_in_review": true
+  }
+}

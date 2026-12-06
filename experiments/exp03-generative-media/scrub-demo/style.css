@@ -1,0 +1,101 @@
+:root {
+  --bg: #0f1012;
+  --panel: #17191d;
+  --text: #eeeae2;
+  --muted: #a19b90;
+  --accent: #c79a6b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(15, 16, 18, 0.92);
+  border-bottom: 1px solid #262930;
+  font-size: 13px;
+}
+#telemetry {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--accent);
+  font-size: 12px;
+}
+.skip-btn {
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid #404552;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+#track {
+  position: relative;
+}
+.directed #track {
+  height: calc(100svh + 220svh);
+}
+.sticky-stage {
+  padding: 18px 20px;
+  display: grid;
+  place-items: center;
+}
+.directed .sticky-stage {
+  position: sticky;
+  top: 52px;
+  height: calc(100svh - 52px);
+}
+.viewport-frame {
+  margin: 0;
+  width: min(1120px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+video, .noscript-img, .settled img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #282b33;
+  background: #08090b;
+  display: block;
+}
+.directed .noscript-img { display: none; }
+figcaption {
+  font-size: 14px;
+  color: var(--muted);
+}
+.settled {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  border-top: 1px solid #252830;
+}
+.settled h1 {
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.settled p { color: var(--muted); line-height: 1.55; }
+.settled a { color: var(--accent); }
+@media (max-width: 600px) {
+  .bar { padding: 0 12px; font-size: 12px; }
+  #telemetry { display: none; }
+  .sticky-stage { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #track { height: auto !important; }
+  .sticky-stage { position: static !important; height: auto !important; }
+}

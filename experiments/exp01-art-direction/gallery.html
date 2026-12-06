@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Experiment 1 — Architectural Art Direction &amp; Lookdev Gallery</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --panel: #14161b;
+      --border: #262a33;
+      --text: #eae6df;
+      --muted: #9b968e;
+      --accent: #c59b6d;
+      --win: #62b886;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 28px 40px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(197, 155, 109, 0.08);
+    }
+    .badge-win {
+      color: var(--win);
+      border-color: rgba(98, 184, 134, 0.35);
+      background: rgba(98, 184, 134, 0.09);
+    }
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 28px 36px 64px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 36px 0 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px 0;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(197, 155, 109, 0.12);
+    }
+    .stage-wrap {
+      padding: 12px 18px 16px;
+    }
+    .stage-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #08090b;
+      border-radius: 6px;
+      display: block;
+      border: 1px solid #1d2027;
+    }
+    .caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    .animatic-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .animatic-panel { grid-template-columns: 1fr; }
+    }
+    video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .kf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .kf-item img {
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .kf-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .blind-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .blind-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      font-size: 0.88rem;
+    }
+    .blind-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 12px;
+      padding: 10px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    code { color: var(--accent); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Experiment 1 &mdash; Art Direction, Look Development &amp; Visual Refinement</h1>
+      <div class="subtitle">Cycles OptiX (RTX 4070 Laptop GPU &bull; Blender 5.3.0 &bull; AgX) &mdash; Flagship Personal Brand Explorations</div>
+    </div>
+    <span class="badge badge-win">Blind Review Winner: Direction A &mdash; Monumental Cinema</span>
+  </header>
+
+  <main>
+    <div class="section-title">Three Art-Directed Architectural Compositions</div>
+    <div class="hero-grid">
+      <!-- Direction A -->
+      <article class="card" data-dir="A">
+        <div class="card-head">
+          <h2>A &mdash; Monumental Cinema</h2>
+          <span class="badge badge-win">#1 Overall &bull; 9.27s Final</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchView(this, 'A_monumental/final.png')">Final (1440&times;810)</button>
+          <button class="tab-btn" onclick="switchView(this, 'A_monumental/refine1.png')">Refine 1</button>
+          <button class="tab-btn" onclick="switchView(this, 'A_monumental/initial.png')">Initial</button>
+          <button class="tab-btn" onclick="switchView(this, 'A_monumental/before_after_sheet.png')">Before / After Sheet</button>
+        </div>
+        <div class="stage-wrap">
+          <img id="img-A" src="A_monumental/final.png" alt="Direction A Monumental Cinema render" />
+          <p class="caption">Board-formed dark basalt concrete portals, wet honed slate floor reflections, dual-plane travertine &amp; brushed bronze threshold stele, and controlled warm/cool chiaroscuro haze.</p>
+        </div>
+      </article>
+
+      <!-- Direction B -->
+      <article class="card" data-dir="B">
+        <div class="card-head">
+          <h2>B &mdash; Editorial Sophistication</h2>
+          <span class="badge">#3 Overall &bull; 7.55s Final</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchView(this, 'B_editorial/final.png')">Final (1440&times;810)</button>
+          <button class="tab-btn" onclick="switchView(this, 'B_editorial/refine1.png')">Refine 1</button>
+          <button class="tab-btn" onclick="switchView(this, 'B_editorial/initial.png')">Initial</button>
+          <button class="tab-btn" onclick="switchView(this, 'B_editorial/before_after_sheet.png')">Before / After Sheet</button>
+        </div>
+        <div class="stage-wrap">
+          <img id="img-B" src="B_editorial/final.png" alt="Direction B Editorial Sophistication render" />
+          <p class="caption">Sweeping warm lime-plaster rotunda wall, honed travertine salon plinth, deep oxblood vertical folio monolith, champagne-brass meridian ring, and natural afternoon louver sunlight.</p>
+        </div>
+      </article>
+
+      <!-- Direction C -->
+      <article class="card" data-dir="C">
+        <div class="card-head">
+          <h2>C &mdash; Optical Abstraction</h2>
+          <span class="badge">#2 Overall &bull; 9.14s Final</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchView(this, 'C_optical/final.png')">Final (1440&times;810)</button>
+          <button class="tab-btn" onclick="switchView(this, 'C_optical/refine1.png')">Refine 1</button>
+          <button class="tab-btn" onclick="switchView(this, 'C_optical/initial.png')">Initial</button>
+          <button class="tab-btn" onclick="switchView(this, 'C_optical/before_after_sheet.png')">Before / After Sheet</button>
+        </div>
+        <div class="stage-wrap">
+          <img id="img-C" src="C_optical/final.png" alt="Direction C Optical Abstraction render" />
+          <p class="caption">Convex starphire crystal column, non-intersecting warm titanium ring, staggered smoked/etched/amber beveled glass fins, and refracted slate/light-slit architecture.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-title">Strongest-Direction Camera Animatic (Direction A &mdash; 120-Frame Sequence)</div>
+    <section class="animatic-panel">
+      <div>
+        <video controls loop muted playsinline preload="metadata" poster="A_monumental/animatic_keyframes/frame_048.png">
+          <source src="A_monumental/animatic_preview.mp4" type="video/mp4" />
+        </video>
+        <p class="caption">5-beat dolly from behind the foreground left occlusion fin, racking focus across the main concrete threshold and settling into the authoritative hero framing (<code>A_monumental/animatic_scene.blend</code>).</p>
+      </div>
+      <div class="kf-grid">
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_001.png" alt="Frame 1" /><div class="kf-label">Frame 001 &mdash; Establishing + FG Occlusion</div></div>
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_024.png" alt="Frame 24" /><div class="kf-label">Frame 024 &mdash; Dolly + Focus Rack</div></div>
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_048.png" alt="Frame 48" /><div class="kf-label">Frame 048 &mdash; Threshold Clearance</div></div>
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_072.png" alt="Frame 72" /><div class="kf-label">Frame 072 &mdash; Low Perspective Shift</div></div>
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_096.png" alt="Frame 96" /><div class="kf-label">Frame 096 &mdash; Hero Alignment</div></div>
+        <div class="kf-item"><img src="A_monumental/animatic_keyframes/frame_120.png" alt="Frame 120" /><div class="kf-label">Frame 120 &mdash; Settled Hero Framing</div></div>
+      </div>
+    </section>
+
+    <div class="section-title">Independent Blind Visual Review Summary</div>
+    <div class="blind-grid">
+      <div class="blind-card">
+        <h3>Pair A Verdict: <code>final</code> won (High Confidence)</h3>
+        <p>Anonymized as <code>cand_1</code> vs <code>cand_2</code> (uniform 960&times;540 PNG). Reviewer preferred refined candidate for chiaroscuro separation, readable shadow stone grain, clean floor reflection replacing OIDN blotches, and controlled highlights.</p>
+      </div>
+      <div class="blind-card">
+        <h3>Pair B Verdict: <code>final</code> won (High Confidence)</h3>
+        <p>Reviewer identified cured wall seam, genuine burgundy/oxblood &amp; champagne-brass plausibility replacing pastel pink/corrugated white blocks, and full grounded architectural plinth framing.</p>
+      </div>
+      <div class="blind-card">
+        <h3>Pair C Verdict: <code>final</code> won (High Confidence)</h3>
+        <p>Reviewer cited elimination of blown rectangular white hotspot clipping inside the lens, clean translucent/etched glass separation, non-intersecting metal ring, and grounded architectural scale.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Supporting Evidence, Reference Provenance &amp; Render Timings</div>
+    <details>
+      <summary>Render Timings &amp; Editable Scene Inventory</summary>
+      <table>
+        <thead>
+          <tr><th>Direction</th><th>Initial (768&times;432, 48spp)</th><th>Refine 1 (960&times;540, 84spp)</th><th>Final (1440&times;810, 144spp)</th><th>Editable .blend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A &mdash; Monumental Cinema</td><td>3.22 s</td><td>3.97 s</td><td>9.27 s</td><td><code>A_monumental/scene_a_monumental.blend</code></td></tr>
+          <tr><td>B &mdash; Editorial Sophistication</td><td>1.72 s</td><td>2.65 s</td><td>7.55 s</td><td><code>B_editorial/scene_b_editorial.blend</code></td></tr>
+          <tr><td>C &mdash; Optical Abstraction</td><td>2.05 s</td><td>3.64 s</td><td>9.14 s</td><td><code>C_optical/scene_c_optical.blend</code></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details>
+      <summary>CC0 Reference Provenance &amp; Aesthetic Deviations</summary>
+      <ul>
+        <li><strong>Direction A:</strong> Poly Haven CC0 <code>studio_small_09_1k.exr</code> (used at subtle 0.05 strength for cool shadow fill) + <code>concrete_layers_02</code> (board-formed architectural concrete).</li>
+        <li><strong>Direction B:</strong> Poly Haven CC0 <code>brown_photostudio_02_1k.exr</code> + <code>plastered_wall_04</code>; custom procedural travertine/limestone &amp; deep oxblood palette grounded in Editorial Executive brief.</li>
+        <li><strong>Direction C:</strong> Poly Haven CC0 <code>studio_small_08_1k.exr</code> for crisp strip softbox reflections. <em>Deviation logged:</em> visually inspected <code>metal_plate</code> CC0 texture and rejected it because diamond-tread rusty plate conflicted with precision architectural luxury; substituted procedural brushed titanium and honed dark basalt.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script>
+    function switchView(btn, src) {
+      const card = btn.closest('.card');
+      card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      card.querySelector('img').src = src;
+    }
+  </script>
+</body>
+</html>

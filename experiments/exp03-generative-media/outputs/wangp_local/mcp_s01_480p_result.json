@@ -1,0 +1,224 @@
+{
+  "url": "http://127.0.0.1:8000/mcp",
+  "tool_count": 14,
+  "tools": [
+    "mcp_resource",
+    "wangp_models",
+    "wangp_model",
+    "wangp_templates",
+    "wangp_python",
+    "wangp_list_gallery",
+    "wangp_io",
+    "wangp_toolbox",
+    "wangp_validate",
+    "wangp_generate",
+    "wangp_postprocess",
+    "wangp_session",
+    "wangp_plugins",
+    "wangp_workspace"
+  ],
+  "models_query": {
+    "status": "done",
+    "match": "exact",
+    "preferences": {
+      "speed": "any",
+      "size": "any"
+    },
+    "models": [
+      {
+        "model_type": "fun_camera_1.3B",
+        "name": "Wan2.1 Fun Control-Camera 1.3B",
+        "family": "wan",
+        "family_label": "Wan2.1",
+        "base_model_type": "fun_camera_1.3B",
+        "finetune": false,
+        "main_output": [
+          "video"
+        ],
+        "outputs": [
+          "video"
+        ],
+        "inputs": [
+          "text",
+          "image",
+          "file"
+        ],
+        "capabilities": [
+          "text_to_video",
+          "image_to_video",
+          "lora"
+        ],
+        "accelerated": "none",
+        "specialities": [
+          "camera control"
+        ],
+        "resolution_budget": 2088960,
+        "vae_block_size": 16,
+        "media_inputs": {
+          "custom_file": {
+            "setting": "custom_guide",
+            "name": "Custom Camera Path",
+            "kinds": [
+              "file"
+            ],
+            "file_types": [
+              ".npz",
+              ".txt"
+            ],
+            "required": false
+          },
+          "image": [
+            "start"
+          ]
+        }
+      }
+    ],
+    "count": 1,
+    "has_more": false,
+    "next_cursor": null
+  },
+  "validate": {
+    "valid": true,
+    "submitted": false,
+    "checked_at": 1796553816.9052532,
+    "diagnostics": [],
+    "tasks": [
+      {
+        "index": 0,
+        "model_type": "fun_camera_1.3B",
+        "inactive_settings": [],
+        "media_inputs": {
+          "custom_file": {
+            "setting": "custom_guide",
+            "name": "Custom Camera Path",
+            "kinds": [
+              "file"
+            ],
+            "file_types": [
+              ".npz",
+              ".txt"
+            ],
+            "required": false
+          },
+          "image": {
+            "start": true
+          }
+        },
+        "availability": {
+          "status": "available",
+          "available": true
+        },
+        "checks_unavailable": [
+          "Ancillary/optional processor downloads and model-specific inference checks are not covered by checkpoint availability.",
+          "Settings copied from profiles/templates are explicit inputs; their original source cannot be inferred."
+        ],
+        "inputs": [
+          {
+            "role": "image_start",
+            "ref": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S01_start_stillroom_threshold.png",
+            "media_type": "image",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "active_modes": {
+          "image_prompt_type": "S"
+        },
+        "declared_limits": {
+          "frames_minimum": 5,
+          "frames_maximum": 97,
+          "frames_steps": 4,
+          "sliding_window": false
+        },
+        "requested_dimensions": {
+          "width": 832,
+          "height": 480
+        },
+        "resolution_assessment": {
+          "requested": "832x480",
+          "aligned": "832x480",
+          "status": "recommended",
+          "mode": "default"
+        },
+        "sizing": {
+          "multiple": 16,
+          "mode": "pixel_budget",
+          "canvas_dimensions": {
+            "width": 832,
+            "height": 480
+          },
+          "initial_dimensions": {
+            "width": 848,
+            "height": 480
+          },
+          "dimensions_from": "image_start"
+        },
+        "requested_video": {
+          "frames": 65,
+          "fps": 16.0,
+          "duration_seconds": 4.062
+        },
+        "adjustments": {
+          "seed": -1,
+          "multi_prompts_gen_type": "FG"
+        }
+      }
+    ],
+    "limitations": [
+      "Snapshot only; submission validates again. No downloads, model loading, inference, GPU reservation or VRAM/runtime prediction.",
+      "Queue state covers this WanGP instance, not GPU use by other processes.",
+      "Requested dimensions/video describe normalized settings, not predicted output. Reference sizing, window scheduling, continuation and trimming can change the saved dimensions or duration; inspect completed media for actual values."
+    ],
+    "queue": {
+      "total_count": 0,
+      "queued_count": 0,
+      "running_count": 0
+    },
+    "runtime_config": {
+      "transformer_quantization": "int8",
+      "text_encoder_quantization": "int8",
+      "profile": 4,
+      "attention_mode": "sdpa"
+    }
+  },
+  "submit": {
+    "job_id": "58df21776c534598989316a248690858",
+    "workspace_id": "c8957f96f69248c79dac1a4b347121e0",
+    "agent_context": "0985bd7f843f4864b5307af20ac6c7b1",
+    "done": false,
+    "progress": null,
+    "result": null
+  },
+  "job": {
+    "job_id": "58df21776c534598989316a248690858",
+    "workspace_id": "c8957f96f69248c79dac1a4b347121e0",
+    "agent_context": "0985bd7f843f4864b5307af20ac6c7b1",
+    "done": true,
+    "result": {
+      "success": true,
+      "cancelled": false,
+      "errors": [],
+      "total_tasks": 1,
+      "successful_tasks": 1,
+      "failed_tasks": 0,
+      "artifacts": [],
+      "gallery_items": [
+        {
+          "media_id": "visual:efc3af1e8cda",
+          "media_type": "video",
+          "description": "Slow, steady architectural dolly-in forward through the dark stone and oxblood doorway toward the oak worktable and vintage bras",
+          "role": "final",
+          "task_id": "api_c29e3f6f03b146fe_1",
+          "resolution": "848x480",
+          "frame_count": 65,
+          "fps": 16,
+          "duration_seconds": 4.062,
+          "path": "C:\\ai-tools\\WanGP\\outputs\\2026-12-06-16h19m20s_seed266473269_Slow, steady architectural dolly-in forward throug.mp4"
+        }
+      ]
+    },
+    "elapsed_seconds": 344.6,
+    "status": "done"
+  },
+  "elapsed_seconds": 346.62
+}

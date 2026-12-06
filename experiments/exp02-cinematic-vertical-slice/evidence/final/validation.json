@@ -1,0 +1,124 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "viewports": {
+    "desktop": {
+      "dimensions": [
+        1440,
+        900
+      ],
+      "forward_reverse_identical": {
+        "0.74": false,
+        "0.51": true,
+        "0.29": true,
+        "0": true
+      },
+      "matching_timeline_state": {
+        "0.74": true,
+        "0.51": true,
+        "0.29": true,
+        "0": true
+      },
+      "pixel_difference": {
+        "0.74": {
+          "mean_levels_0_255": 0.0389,
+          "fraction_above_8_levels": 0.001059
+        },
+        "0.51": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        },
+        "0.29": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        },
+        "0": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        }
+      },
+      "overflow": 0,
+      "resource_bytes": 1122435
+    },
+    "mobile": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "forward_reverse_identical": {
+        "0.74": false,
+        "0.51": true,
+        "0.29": true,
+        "0": true
+      },
+      "matching_timeline_state": {
+        "0.74": true,
+        "0.51": true,
+        "0.29": true,
+        "0": true
+      },
+      "pixel_difference": {
+        "0.74": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        },
+        "0.51": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        },
+        "0.29": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        },
+        "0": {
+          "mean_levels_0_255": 0.0,
+          "fraction_above_8_levels": 0.0
+        }
+      },
+      "overflow": 0,
+      "resource_bytes": 1122435
+    }
+  },
+  "browser": "149.0.7827.55",
+  "reduced": [
+    [
+      "sitting",
+      60,
+      740
+    ],
+    [
+      "studio",
+      800,
+      740
+    ],
+    [
+      "photographer",
+      1540,
+      740
+    ]
+  ],
+  "noscript": [
+    [
+      "sitting",
+      60,
+      740
+    ],
+    [
+      "studio",
+      800,
+      740
+    ],
+    [
+      "photographer",
+      1540,
+      740
+    ]
+  ],
+  "scripted_scroll_rAF_ms": {
+    "samples": 100,
+    "median": 16.700000000000045,
+    "p95": 33.299999999999955,
+    "max": 33.40000000000009
+  }
+}

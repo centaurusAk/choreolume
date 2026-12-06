@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-06T16:35:00+05:30",
+  "provider": "Google Flow",
+  "project_url": "https://flow.google.com/project/<redacted-project-id>",
+  "account_tier": "PRO",
+  "credits_start": 1050,
+  "credits_spent": 30,
+  "credits_remaining": 1020,
+  "model": "Veo 3.1 - Lite",
+  "settings": {
+    "mode": "Video -> Frames",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration_requested": "8s",
+    "outputs_per_prompt": 1,
+    "credits_per_output": 10
+  },
+  "outputs": [
+    {
+      "id": "S01_v1",
+      "file": "outputs/flow_cloud/S01_v1.mp4",
+      "source_download_name": "Camera_approaching_vintage_bello__a71dcf19.mp4",
+      "size_bytes": 3135616,
+      "resolution": "1280x720",
+      "fps": 24,
+      "frames": 190,
+      "duration_s": 7.9167,
+      "start_frame": "references/S01_start_stillroom_threshold.png",
+      "end_frame": null,
+      "prompt": "Slow, steady architectural dolly-in forward through the dark stone and oxblood doorway toward the oak worktable and vintage brass-and-mahogany bellows camera. Gentle diagonal morning light beams drift with tiny airborne dust motes. Doors and stone masonry remain structurally rigid; zero text, zero camera shake, natural optical depth of field settling onto the brass lens.",
+      "quality_status": "pass_strong",
+      "observations": "True deep architectural dolly-in past doorway into 3/4 bellows camera close-up with crisp brass/wood texture and sunlit dust motes; bottom-right Veo watermark present."
+    },
+    {
+      "id": "S02_v1",
+      "file": "outputs/flow_cloud/S02_v1.mp4",
+      "source_download_name": "Cyanotype_camera_studio_drift_4a5be14a.mp4",
+      "size_bytes": 2313971,
+      "resolution": "1280x720",
+      "fps": 24,
+      "frames": 190,
+      "duration_s": 7.9167,
+      "start_frame": "references/S02_start_studio_daylight.png",
+      "end_frame": null,
+      "prompt": "Preserving the authentic Prussian-blue cyanotype print tone and grain, execute a very slow, subtle rightward parallax drift as gentle daylight filters through the sloping white studio skylight curtain, softly swaying the sheer fabric edge while illuminating faint dust particles above the empty draped chair and wooden bellows camera. Keep architectural mantelpiece, chair, and camera geometry faithful without adding people or text.",
+      "quality_status": "conditional_pass",
+      "observations": "Preserves cyanotype tone, chair, mantelpiece, and camera geometry cleanly without warping; central vertical white sheet fades/removes early and parallax motion is very subtle; bottom-right Veo watermark."
+    },
+    {
+      "id": "S03_v1",
+      "file": "outputs/flow_cloud/S03_v1.mp4",
+      "source_download_name": "Woman_in_dark_coat_5f9305a0.mp4",
+      "size_bytes": 1753802,
+      "resolution": "1280x720",
+      "fps": 24,
+      "frames": 190,
+      "duration_s": 7.9167,
+      "start_frame": "references/S03_start_optical_portrait.png",
+      "end_frame": "references/S03_end_optical_portrait_clear.png",
+      "prompt": "Slow, poised lateral camera truck rightward accompanied by a gentle rack focus past the foreground fluted glass panel and brass trim, revealing the poised silver-haired woman in a dark tailored coat cleanly from behind the refractive ribs in natural ivory daylight gallery light. Preserve facial identity, calm neutral expression, coat wool texture, and warm architectural stillness; zero sudden warping, zero text.",
+      "quality_status": "pass_strong",
+      "observations": "Start+End interpolation preserves facial identity, silver hair, wool coat, and gallery architecture while smoothly clearing the fluted glass into warm golden light; mild left-wall specular smudge mid-clip (66%); bottom-right Veo watermark."
+    }
+  ]
+}

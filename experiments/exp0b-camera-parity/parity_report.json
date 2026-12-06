@@ -1,0 +1,132 @@
+{
+  "checkpoints": [
+    {
+      "p": 0.0,
+      "pos_error_m": 0.0,
+      "quat_angle_err": -0.0,
+      "fov_error_deg": 0.0,
+      "aspect": 1.77778,
+      "ssim": 0.8656,
+      "edge_iou": 0.5018,
+      "renderInfo": {
+        "calls": 9,
+        "triangles": 416,
+        "geometries": 9,
+        "textures": 0
+      }
+    },
+    {
+      "p": 0.25,
+      "pos_error_m": 0.0,
+      "quat_angle_err": -0.0,
+      "fov_error_deg": 0.0,
+      "aspect": 1.77778,
+      "ssim": 0.8067,
+      "edge_iou": 0.3997,
+      "renderInfo": {
+        "calls": 9,
+        "triangles": 416,
+        "geometries": 9,
+        "textures": 0
+      }
+    },
+    {
+      "p": 0.5,
+      "pos_error_m": 0.0,
+      "quat_angle_err": -1e-06,
+      "fov_error_deg": 0.0,
+      "aspect": 1.77778,
+      "ssim": 0.6851,
+      "edge_iou": 0.4664,
+      "renderInfo": {
+        "calls": 9,
+        "triangles": 416,
+        "geometries": 9,
+        "textures": 0
+      }
+    },
+    {
+      "p": 0.75,
+      "pos_error_m": 0.0,
+      "quat_angle_err": -1e-06,
+      "fov_error_deg": 0.0,
+      "aspect": 1.77778,
+      "ssim": 0.9057,
+      "edge_iou": 0.5568,
+      "renderInfo": {
+        "calls": 9,
+        "triangles": 416,
+        "geometries": 9,
+        "textures": 0
+      }
+    },
+    {
+      "p": 1.0,
+      "pos_error_m": 0.0,
+      "quat_angle_err": -0.0,
+      "fov_error_deg": 0.0,
+      "aspect": 1.77778,
+      "ssim": 0.8003,
+      "edge_iou": 0.554,
+      "renderInfo": {
+        "calls": 9,
+        "triangles": 416,
+        "geometries": 9,
+        "textures": 0
+      }
+    }
+  ],
+  "reverse_scroll": [
+    {
+      "p": 0.75,
+      "pos_error_m": 0.0,
+      "fov_error_deg": 0.0
+    },
+    {
+      "p": 0.5,
+      "pos_error_m": 0.0,
+      "fov_error_deg": 0.0
+    },
+    {
+      "p": 0.25,
+      "pos_error_m": 0.0,
+      "fov_error_deg": 0.0
+    },
+    {
+      "p": 0.0,
+      "pos_error_m": 0.0,
+      "fov_error_deg": 0.0
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "cleanup": {
+    "before": {
+      "calls": 9,
+      "triangles": 416,
+      "geometries": 9,
+      "textures": 0
+    },
+    "after_destroyed": true,
+    "after_renderInfo": {
+      "calls": 9,
+      "triangles": 416,
+      "geometries": 0,
+      "textures": 0
+    }
+  },
+  "reduced_motion": {
+    "reducedMotionFlag": true,
+    "input_p": 0.38,
+    "snapped_p": 0.5
+  },
+  "mobile_viewport": {
+    "viewport": [
+      390,
+      844
+    ],
+    "progress": 1,
+    "aspect": 0.46209,
+    "fovY": 17.70754
+  }
+}

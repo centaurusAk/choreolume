@@ -1,0 +1,60 @@
+{
+  "clip": "../outputs/flow_cloud/S01_v1_scrub.mp4",
+  "console_errors": [],
+  "page_errors": [],
+  "viewports": {
+    "desktop": {
+      "dimensions": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "video_dimensions": [
+        1280,
+        720
+      ],
+      "duration_s": 7.917,
+      "reverse_seek_parity": {
+        "0.7": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 0.0
+        },
+        "0.35": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 0.0
+        },
+        "0.0": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 1.4336
+        }
+      }
+    },
+    "mobile": {
+      "dimensions": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "video_dimensions": [
+        1280,
+        720
+      ],
+      "duration_s": 7.917,
+      "reverse_seek_parity": {
+        "0.7": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 0.0
+        },
+        "0.35": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 0.0
+        },
+        "0.0": {
+          "seek_error_s": 0.0,
+          "mean_pixel_diff_0_255": 0.7359
+        }
+      }
+    }
+  },
+  "reduced_motion_track_height": 263
+}

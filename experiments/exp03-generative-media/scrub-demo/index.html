@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Experiment 3 — Scroll-Scrubbed Media Verification Harness</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="scrub.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <strong>Exp 3 Media Scrub Probe</strong>
+    <span id="telemetry" aria-live="polite">p=0.000 · t=0.000s</span>
+    <a class="skip-btn" href="#settled">Skip motion</a>
+  </header>
+
+  <main id="track">
+    <div class="sticky-stage">
+      <figure class="viewport-frame">
+        <video
+          id="clip"
+          src="../references/S01_fallback.mp4"
+          poster="../references/S01_start_stillroom_threshold.png"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Generated architectural threshold camera dolly sequence">
+          <img src="../references/S01_start_stillroom_threshold.png" alt="Stillroom threshold establishing reference frame." />
+        </video>
+        <noscript>
+          <img class="noscript-img" src="../references/S01_start_stillroom_threshold.png" alt="Static fallback frame when JavaScript is disabled." />
+        </noscript>
+        <figcaption id="beat-caption">Beat 01 — Threshold Approach (Deterministic Start Plate)</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <section id="settled" class="settled" tabindex="-1">
+    <h1>Settled Verification Frame &amp; Reduced-Motion Target</h1>
+    <p>This isolated testbed evaluates video decoding precision, forward/reverse seek reversibility, compression footprint, mobile 390&times;844 framing, and reduced-motion/no-JS fallback without altering Stillroom.</p>
+    <img src="../references/S01_start_stillroom_threshold.png" alt="Static settled establishing frame." />
+    <p><a href="#track">Return to top</a></p>
+  </section>
+</body>
+</html>

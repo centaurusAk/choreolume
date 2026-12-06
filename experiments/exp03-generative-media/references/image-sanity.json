@@ -1,0 +1,194 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "image": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S01_start_stillroom_threshold.png",
+      "metrics": {
+        "width": 1280,
+        "height": 720,
+        "file_size": 1322205,
+        "mean_brightness": 0.21191288530826569,
+        "contrast": 0.27705565094947815,
+        "pct_near_black": 0.395869140625,
+        "pct_near_white": 0.033221571180555555,
+        "edge_density": 0.05968532986111111,
+        "mean_alpha": 1.0,
+        "empty_alpha": false,
+        "channel_means": [
+          0.23425567150115967,
+          0.20968598127365112,
+          0.16818200051784515
+        ]
+      },
+      "sanity_issues": [],
+      "salient_palette_rgb": [
+        [
+          167,
+          153,
+          136
+        ],
+        [
+          54,
+          40,
+          27
+        ],
+        [
+          20,
+          15,
+          6
+        ],
+        [
+          8,
+          9,
+          3
+        ],
+        [
+          2,
+          6,
+          1
+        ],
+        [
+          252,
+          252,
+          250
+        ],
+        [
+          158,
+          159,
+          159
+        ],
+        [
+          0,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S02_start_studio_daylight.png",
+      "metrics": {
+        "width": 1280,
+        "height": 720,
+        "file_size": 1528247,
+        "mean_brightness": 0.4200287461280823,
+        "contrast": 0.19148851931095123,
+        "pct_near_black": 0.0,
+        "pct_near_white": 0.0,
+        "edge_density": 0.03149305555555556,
+        "mean_alpha": 1.0,
+        "empty_alpha": false,
+        "channel_means": [
+          0.28750473260879517,
+          0.44642239809036255,
+          0.5488080978393555
+        ]
+      },
+      "sanity_issues": [],
+      "salient_palette_rgb": [
+        [
+          157,
+          189,
+          188
+        ],
+        [
+          136,
+          172,
+          178
+        ],
+        [
+          78,
+          126,
+          151
+        ],
+        [
+          38,
+          86,
+          123
+        ],
+        [
+          27,
+          59,
+          101
+        ],
+        [
+          173,
+          199,
+          191
+        ],
+        [
+          23,
+          56,
+          103
+        ],
+        [
+          25,
+          50,
+          92
+        ]
+      ]
+    },
+    {
+      "image": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S03_start_optical_portrait.png",
+      "metrics": {
+        "width": 1280,
+        "height": 720,
+        "file_size": 1206187,
+        "mean_brightness": 0.6072775721549988,
+        "contrast": 0.2497435063123703,
+        "pct_near_black": 0.04022243923611111,
+        "pct_near_white": 0.024326171875,
+        "edge_density": 0.04230794270833333,
+        "mean_alpha": 1.0,
+        "empty_alpha": false,
+        "channel_means": [
+          0.6236399412155151,
+          0.606074333190918,
+          0.5710164308547974
+        ]
+      },
+      "sanity_issues": [],
+      "salient_palette_rgb": [
+        [
+          212,
+          217,
+          217
+        ],
+        [
+          188,
+          187,
+          179
+        ],
+        [
+          170,
+          159,
+          143
+        ],
+        [
+          147,
+          132,
+          112
+        ],
+        [
+          73,
+          65,
+          54
+        ],
+        [
+          248,
+          252,
+          252
+        ],
+        [
+          176,
+          183,
+          187
+        ],
+        [
+          10,
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

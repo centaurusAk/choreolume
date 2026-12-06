@@ -1,0 +1,60 @@
+{
+  "experiment": "exp03-generative-media",
+  "privacy_compliance": "Zero private photographs or actual client likenesses used or staged.",
+  "references": [
+    {
+      "shot_id": "S01",
+      "file": "references/S01_start_stillroom_threshold.png",
+      "dimensions": [1280, 720],
+      "source_type": "synthetic_image_generator",
+      "origin": "Antigravity image-generator subagent (s01_start_stillroom_threshold_1796502618260.jpg resized cleanly to 1280x720 PNG)",
+      "rights": "Synthetic generated test image for internal experiment evaluation; non-private",
+      "intent": "Threshold architectural frame combining Experiment 1 stone/oxblood doorway occlusion with Experiment 2 bellows camera studio table"
+    },
+    {
+      "shot_id": "S02",
+      "file": "references/S02_start_studio_daylight.png",
+      "dimensions": [1280, 720],
+      "source_type": "public_domain_archival_crop",
+      "origin": "Library of Congress LC-DIG-ppmsc-04831 (Frances Benjamin Johnston Washington studio cyanotype, c. 1900, cropped 16:9 from exp02-cinematic-vertical-slice/sources/studio.jpg)",
+      "rights": "Library of Congress Prints & Photographs Division: No known restrictions on publication",
+      "intent": "Authentic archival workroom plate retaining original cyanotype blue, sloping skylight drape, draped empty chair, and waiting bellows camera"
+    },
+    {
+      "shot_id": "S03",
+      "file": "references/S03_start_optical_portrait.png",
+      "dimensions": [1280, 720],
+      "source_type": "synthetic_image_generator",
+      "origin": "Antigravity image-generator subagent (s03_start_optical_portrait_1796502629152.jpg resized cleanly to 1280x720 PNG)",
+      "rights": "Synthetic fictional adult strategist portrait for internal experiment evaluation; non-private",
+      "intent": "Combines Experiment 1 fluted optical glass + brass framing with Experiment 2 warm ivory gallery daylight and calm human presence"
+    },
+    {
+      "shot_id": "S03_end",
+      "file": "references/S03_end_optical_portrait_clear.png",
+      "dimensions": [1280, 720],
+      "source_type": "synthetic_image_generator_reference_edit",
+      "origin": "Antigravity image-generator subagent (exp03_testa_optical_portrait_warm_clear_1796503781364.jpg conditioned on S03_start_optical_portrait.png)",
+      "rights": "Synthetic fictional strategist identity-preserved end frame; non-private",
+      "intent": "Demonstrates reference-conditioned end keyframe with subject stepped clear to the right of fluted glass in golden window light and distracting background figure removed"
+    },
+    {
+      "shot_id": "S04_study",
+      "file": "references/S04_architectural_stillroom_desk.png",
+      "dimensions": [1280, 720],
+      "source_type": "synthetic_image_generator",
+      "origin": "Antigravity image-generator subagent (exp03_testb_stillroom_daylight_desk_1796503792159.jpg)",
+      "rights": "Synthetic contemporary stillroom architectural study; non-private",
+      "intent": "Contemporary stone, oxblood niche, oak desk, steel-mullioned window daylight & prism caustics test asset"
+    },
+    {
+      "shot_id": "S01_roomB",
+      "file": "references/S01_roomB_start.png",
+      "dimensions": [1280, 720],
+      "source_type": "synthetic_blender_cycles_render",
+      "origin": "Local Blender 5.3.0 Cycles OPTIX render (192 samples, AgX, 26mm rectilinear lens, procedurally authored ceramics studio scene)",
+      "rights": "Synthetic generated test image authored locally in Blender for internal experiment evaluation; non-private",
+      "intent": "Repeatability test Room B start frame: shaded slate vestibule with oak doorjambs, open panelled oak door, honed limestone threshold step, centered celadon-and-iron glazed stoneware vessel on oak workbench, recessed arched rear plaster niche with terracotta/bisque vessels, and visible multi-pane black-steel studio daylight window"
+    }
+  ]
+}

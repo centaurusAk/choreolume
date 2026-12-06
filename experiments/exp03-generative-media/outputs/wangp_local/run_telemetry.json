@@ -1,0 +1,16 @@
+{
+  "total_elapsed_seconds": 128.21,
+  "peak_gpu_vram_used_mib": 6466,
+  "peak_process_ram_gb": 9.47,
+  "tasks": [
+    {
+      "output_filename": "S01_fun_camera_1.3B",
+      "success": true,
+      "generated_files": [
+        "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\outputs\\wangp_local\\S01_fun_camera_1.mp4"
+      ],
+      "errors": [],
+      "elapsed_seconds": 124.59
+    }
+  ]
+}

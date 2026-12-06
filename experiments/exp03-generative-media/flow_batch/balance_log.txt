@@ -1,0 +1,36 @@
+# Google Flow Balance & Phase 1 Generation Log
+Timestamp (local): 2026-12-06T16:35:00+05:30
+Account: PRO tier (verified in flow.google.com UI via browser subagent 8c692f68)
+Project: Dec 06 - 12:04 (https://flow.google.com/project/<redacted-project-id>)
+Starting Balance: 1,050 credits (resets Dec 28 at 1:18 PM)
+Phase 1 Spend: 30 credits (S01_v1, S02_v1, S03_v1 x 10 credits)
+S03_v2 Retake Spend: 10 credits (S03_v2 x 10 credits, Start-only)
+S01_roomB_v1 Repeatability Spend: 10 credits (S01_roomB_v1 x 10 credits, Start-only)
+Remaining Balance: 1,000 credits
+
+Verified Generation Settings:
+- Mode: Video -> Frames (Start + End slots)
+- Model: Veo 3.1 - Lite (10 credits per generation)
+- Output Specs: 1280x720 (720p), 24 fps, 190 frames (7.917s video + 7.930s AAC audio), 16:9, x1 count
+
+Phase 1 Outputs (saved under experiments/exp03-generative-media/outputs/flow_cloud/):
+1. S01_v1.mp4 (3,135,616 bytes | source: Camera_approaching_vintage_bello__a71dcf19.mp4)
+   - Start Frame: references/S01_start_stillroom_threshold.png | End Frame: none
+   - Prompt: "Slow, steady architectural dolly-in forward through the dark stone and oxblood doorway toward the oak worktable and vintage brass-and-mahogany bellows camera. Gentle diagonal morning light beams drift with tiny airborne dust motes. Doors and stone masonry remain structurally rigid; zero text, zero camera shake, natural optical depth of field settling onto the brass lens."
+   - Quality Review: PASS (strong). Glides cleanly past threshold doors into crisp 3/4 macro close-up of brass/mahogany bellows camera with drifting dust motes and natural shallow DOF; subtle bottom-right "Veo" watermark.
+2. S02_v1.mp4 (2,313,971 bytes | source: Cyanotype_camera_studio_drift_4a5be14a.mp4)
+   - Start Frame: references/S02_start_studio_daylight.png | End Frame: none
+   - Prompt: "Preserving the authentic Prussian-blue cyanotype print tone and grain, execute a very slow, subtle rightward parallax drift as gentle daylight filters through the sloping white studio skylight curtain, softly swaying the sheer fabric edge while illuminating faint dust particles above the empty draped chair and wooden bellows camera. Keep architectural mantelpiece, chair, and camera geometry faithful without adding people or text."
+   - Quality Review: CONDITIONAL PASS. Preserves Prussian-blue cyanotype tone, mantelpiece, chair, and camera geometry cleanly with subtle atmosphere, though central hanging fabric edge dissolves early and parallax motion is minimal; subtle bottom-right "Veo" watermark.
+3. S03_v1.mp4 (1,753,802 bytes | source: Woman_in_dark_coat_5f9305a0.mp4)
+   - Start Frame: references/S03_start_optical_portrait.png | End Frame: references/S03_end_optical_portrait_clear.png
+   - Prompt: "Slow, poised lateral camera truck rightward accompanied by a gentle rack focus past the foreground fluted glass panel and brass trim, revealing the poised silver-haired woman in a dark tailored coat cleanly from behind the refractive ribs in natural ivory daylight gallery light. Preserve facial identity, calm neutral expression, coat wool texture, and warm architectural stillness; zero sudden warping, zero text."
+   - Quality Review: PASS (strong). Start+End interpolation clears fluted glass cleanly with faithful identity, wool coat texture, and warm daylight glow matching end frame; brief soft foreground specular blur on far-left wall mid-transition (`66%`), subtle bottom-right "Veo" watermark.
+4. S03_v2.mp4 (1,934,061 bytes | source: Woman_standing_in_art_gallery_54fc4ecb.mp4)
+   - Start Frame: references/S03_start_optical_portrait.png | End Frame: none (Start-only)
+   - Prompt: "An older woman in a black wool coat stands quietly in a daylit gallery, partly concealed behind a fixed panel of vertically fluted glass. The camera begins close to the glass and tracks slowly to the right on a straight, level path. The framing stays wide enough to see the brass fitting, the woman, and the distant arch together. As the viewpoint travels, the near glass edge passes left across her face, her shoulder shifts a little against the distant wall art, and the arch remains almost in place. The glass and brass fitting stay rigidly attached to the gallery. Her face clears the edge of the glass around the middle of the shot. The camera eases to a stop and holds the portrait. She maintains a relaxed posture and steady gaze. Soft, neutral window light stays constant on her skin, coat, and the gallery walls throughout. Fixed focal length, natural skin texture, restrained movement."
+   - Quality Review: PASS (preferred production master over S03_v1). True lateral camera parallax moves foreground glass fastest left, shifts coat shoulder leftward relative to distant wall paintings, keeps arch steady, clears far eye cleanly at f086 (3.58s) without rubber-banding or blink interruption, and locks neutral daylight across all 7.88s (wall R-B delta 0.123 -> 0.129). Side-by-side pairs saved at outputs/flow_cloud/S03_v1_vs_v2_pairs.png. Usable edit range: 1.50s (f036) to 7.00s (f168), or 0.00s (f000) to 7.00s (f168).
+5. S01_roomB_v1.mp4 (1,925,444 bytes | source: Camera_moving_toward_vessel_4e2825db.mp4)
+   - Start Frame: references/S01_roomB_start.png | End Frame: none (Start-only)
+   - Prompt: "Slow, steady architectural dolly forward through the doorway toward the glazed vessel on the workbench. Begin outside the room with the jambs and sill framing the table. Travel straight ahead at a fixed focal length. As the camera crosses the threshold, the sill leaves the bottom of the frame and the near jambs pass beyond the sides. Continue toward the vessel until its rim and glaze texture are clearly visible, with the rear wall niche still recognizable behind it. Keep the glazed vessel, oak workbench, and plaster walls rigid. Daylight from the visible window keeps the same direction and colour throughout. Ease to a stop on the vessel."
+   - Quality Review: usable hero. Limestone sill clears bottom at 2.25s (f054) and oak jambs/door clear sides by 3.50s (f084); rectilinear forward dolly scales the glazed stoneware vessel cleanly to 7.88s while keeping the arched rear plaster niche recognizable and window daylight constant. Rim, glaze drips, and pinhole texture hold cleanly in both 16:9 (1280x720) and centered 9:16 portrait (405x720). Evidence: outputs/flow_cloud/S01_vs_roomB_pairs.png, outputs/flow_cloud/S01_roomB_crops.png, flow_batch/S01_roomB_review.md.

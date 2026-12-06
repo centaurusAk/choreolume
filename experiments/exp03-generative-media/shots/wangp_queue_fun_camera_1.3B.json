@@ -1,0 +1,18 @@
+[
+  {
+    "model_type": "fun_camera_1.3B",
+    "prompt": "Slow, steady architectural dolly-in forward through the dark stone and oxblood doorway toward the oak worktable and vintage brass-and-mahogany bellows camera. Gentle diagonal morning light beams drift with tiny airborne dust motes. Doors and stone masonry remain structurally rigid; zero text, zero camera shake, natural optical depth of field settling onto the brass lens.",
+    "image_start": "C:\\Users\\Lenovo\\AI-Harness-Lab\\creative-development-lab\\experiments\\exp03-generative-media\\references\\S01_start_stillroom_threshold.png",
+    "image_prompt_type": "S",
+    "resolution": "640x368",
+    "video_length": 49,
+    "num_inference_steps": 20,
+    "guidance_scale": 6.0,
+    "flow_shift": 3.0,
+    "output_filename": "S01_fun_camera_1.3B",
+    "model_mode": "zoom_in",
+    "custom_settings": {
+      "camera_strength": 85.0
+    }
+  }
+]
