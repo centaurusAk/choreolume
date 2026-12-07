@@ -13,9 +13,11 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -100,24 +102,201 @@ def resolve_upstream_root(explicit_dir: Path | None = None) -> Path:
     return REPO_ROOT / "upstream"
 
 
+_TRANSIENT_GIT_MARKERS = (
+    "could not resolve host",
+    "temporary failure",
+    "connection reset",
+    "connection refused",
+    "connection timed out",
+    "operation timed out",
+    "timed out",
+    "ssl",
+    "tls",
+    "gnutls",
+    "schannel",
+    "rpc failed",
+    "recv failure",
+    "early eof",
+    "http/2",
+    "returned error: 500",
+    "returned error: 502",
+    "returned error: 503",
+    "returned error: 504",
+    "the requested url returned error: 5",
+    "failed to connect",
+    "network is unreachable",
+)
+
+
+def _rmtree_force(path: Path) -> None:
+    if not path.exists():
+        return
+
+    def _on_error(func: Any, p: str, _exc_info: Any) -> None:
+        try:
+            os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+        except OSError:
+            pass
+        func(p)
+
+    shutil.rmtree(path, onerror=_on_error)
+
+
+def _git_output(repo_dir: Path, args: list[str], *, timeout: int = 15) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    return subprocess.run(
+        ["git", "-C", str(repo_dir), *args],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        env=env,
+    )
+
+
+def _is_transient_git_error(stderr: str, *, timed_out: bool = False) -> bool:
+    if timed_out:
+        return True
+    low = (stderr or "").lower()
+    if any(perm in low for perm in ("not our ref", "repository not found", "authentication failed", "not a valid object")):
+        return False
+    return any(marker in low for marker in _TRANSIENT_GIT_MARKERS)
+
+
+def _run_git_with_retry(
+    git_args: list[str],
+    *,
+    cwd: Path | None = None,
+    timeout: int = 300,
+    max_retries: int = 2,
+    retry_backoff: float = 1.5,
+    on_before_retry: Any = None,
+) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    last_err = ""
+    for attempt in range(max_retries + 1):
+        timed_out = False
+        try:
+            proc = subprocess.run(
+                ["git", *git_args],
+                cwd=str(cwd) if cwd else None,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                env=env,
+            )
+            if proc.returncode == 0:
+                return proc
+            last_err = (proc.stderr or proc.stdout or f"git exited {proc.returncode}").strip()
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            last_err = f"git timed out after {timeout}s: {exc.cmd}"
+
+        if attempt < max_retries and _is_transient_git_error(last_err, timed_out=timed_out):
+            if on_before_retry is not None:
+                on_before_retry()
+            if retry_backoff > 0:
+                time.sleep(retry_backoff * (attempt + 1))
+            continue
+        raise RuntimeError(last_err)
+    raise RuntimeError(last_err)
+
+
+def _inspect_upstream_checkout(sdir: Path, expected_sha: str) -> dict[str, Any]:
+    if not sdir.exists():
+        return {
+            "exists": False,
+            "is_git_repo": False,
+            "actual_commit": None,
+            "commit_matches": False,
+            "dirty": False,
+            "has_tracked_files": False,
+            "status": "missing",
+        }
+    if not sdir.is_dir() or not (sdir / ".git").exists():
+        return {
+            "exists": True,
+            "is_git_repo": False,
+            "actual_commit": None,
+            "commit_matches": False,
+            "dirty": False,
+            "has_tracked_files": False,
+            "status": "incomplete_or_non_git",
+        }
+
+    top_proc = _git_output(sdir, ["rev-parse", "--show-toplevel"])
+    if top_proc.returncode != 0 or Path(top_proc.stdout.strip()).resolve() != sdir.resolve():
+        return {
+            "exists": True,
+            "is_git_repo": False,
+            "actual_commit": None,
+            "commit_matches": False,
+            "dirty": False,
+            "has_tracked_files": False,
+            "status": "incomplete_or_non_git",
+        }
+
+    head_proc = _git_output(sdir, ["rev-parse", "--verify", "HEAD"])
+    if head_proc.returncode != 0:
+        return {
+            "exists": True,
+            "is_git_repo": True,
+            "actual_commit": None,
+            "commit_matches": False,
+            "dirty": False,
+            "has_tracked_files": False,
+            "status": "incomplete_or_non_git",
+        }
+    actual_head = head_proc.stdout.strip()
+    ls_proc = _git_output(sdir, ["ls-files"])
+    has_files = ls_proc.returncode == 0 and bool(ls_proc.stdout.strip())
+    status_proc = _git_output(sdir, ["status", "--porcelain"])
+    dirty = status_proc.returncode == 0 and bool(status_proc.stdout.strip())
+    commit_matches = actual_head == expected_sha
+
+    if not has_files:
+        status = "incomplete_or_non_git"
+    elif not commit_matches:
+        status = "wrong_commit"
+    elif dirty:
+        status = "available_modified"
+    else:
+        status = "available"
+
+    return {
+        "exists": True,
+        "is_git_repo": True,
+        "actual_commit": actual_head,
+        "commit_matches": commit_matches,
+        "dirty": dirty,
+        "has_tracked_files": has_files,
+        "status": status,
+    }
+
+
 def check_references(upstream_dir: Path | None = None) -> dict[str, Any]:
-    """Audit skill reference links and upstream creative bundles (distinguishing local vs optional upstream)."""
+    """Audit skill reference links and upstream creative bundles (verifying git integrity and pinned HEAD)."""
     deps = _read_deps()
     up_root = resolve_upstream_root(upstream_dir)
     sources_status = {}
     for src in deps.get("upstream_skill_sources", []):
         sid = src["name"]
         sdir = up_root / sid
-        if sdir.exists():
-            status = "available"
-        elif src.get("status") == "core_imaging_vendored_with_upstream_optional":
-            status = "vendored_core_optional_upstream"
+        expected_sha = src["commit"]
+        info = _inspect_upstream_checkout(sdir, expected_sha)
+        if not info["exists"]:
+            if src.get("status") == "core_imaging_vendored_with_upstream_optional":
+                status = "vendored_core_optional_upstream"
+            else:
+                status = "missing_optional"
         else:
-            status = "missing_optional"
+            status = info["status"]
         sources_status[sid] = {
             "status": status,
             "license": src.get("license"),
-            "pinned_commit": src.get("commit"),
+            "pinned_commit": expected_sha,
+            "actual_commit": info["actual_commit"],
+            "commit_matches": info["commit_matches"],
+            "dirty": info["dirty"],
             "path": str(sdir),
             "acquire_cmd": f"python scripts/choreolume_ctl.py fetch-upstream --sources {sid}",
         }
@@ -136,11 +315,15 @@ def check_references(upstream_dir: Path | None = None) -> dict[str, Any]:
             if is_upstream:
                 rel_up = link[len("../../../upstream/"):]
                 resolved = (up_root / rel_up).resolve()
-                exists = resolved.exists()
+                sid = rel_up.split("/", 1)[0] if rel_up else ""
+                src_info = sources_status.get(sid)
+                src_valid = src_info is None or src_info["status"] in ("available", "available_modified")
+                exists = resolved.exists() and src_valid
                 entries.append({
                     "link": link,
                     "kind": "optional_upstream",
                     "available": exists,
+                    "source_status": src_info["status"] if src_info else None,
                     "resolved": str(resolved),
                 })
             else:
@@ -164,8 +347,168 @@ def check_references(upstream_dir: Path | None = None) -> dict[str, Any]:
     }
 
 
-def fetch_upstream(sources: list[str], *, dest: Path | None = None, dry_run: bool = False) -> dict[str, Any]:
-    """Selectively acquire pinned MIT/Apache-2.0 upstream creative resources without cloning everything blindly."""
+def _has_commit(repo_dir: Path, sha: str) -> bool:
+    return _git_output(repo_dir, ["cat-file", "-e", f"{sha}^{{commit}}"]).returncode == 0
+
+
+def _ensure_pinned_commit(
+    repo_dir: Path,
+    url: str,
+    expected_sha: str,
+    *,
+    timeout: int,
+    max_retries: int,
+    retry_backoff: float,
+) -> None:
+    if _has_commit(repo_dir, expected_sha):
+        return
+
+    ls_proc = _run_git_with_retry(
+        ["ls-remote", url],
+        timeout=min(timeout, 60),
+        max_retries=max_retries,
+        retry_backoff=retry_backoff,
+    )
+    matching_refs = [
+        line.split("\t", 1)[1].strip()
+        for line in ls_proc.stdout.splitlines()
+        if "\t" in line and line.split("\t", 1)[0].strip() == expected_sha
+    ]
+    for ref_name in matching_refs:
+        if ref_name == "HEAD":
+            continue
+        clean_ref = ref_name[:-3] if ref_name.endswith("^{}") else ref_name
+        _run_git_with_retry(
+            ["-C", str(repo_dir), "fetch", "--depth", "1", "origin", clean_ref],
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+        )
+        if _has_commit(repo_dir, expected_sha):
+            return
+
+    fetch_err: str | None = None
+    try:
+        _run_git_with_retry(
+            ["-C", str(repo_dir), "fetch", "--depth", "1", "origin", expected_sha],
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+        )
+    except RuntimeError as exc:
+        fetch_err = str(exc)
+
+    if _has_commit(repo_dir, expected_sha):
+        return
+
+    # Fallback when remote disallows raw unadvertised SHA wants: fetch shallow commit graph with lazy blobs.
+    is_shallow = (repo_dir / ".git" / "shallow").exists()
+    unshallow_args = ["fetch", "--filter=blob:none", "--unshallow", "origin"] if is_shallow else ["fetch", "--filter=blob:none", "origin"]
+    try:
+        _run_git_with_retry(
+            ["-C", str(repo_dir), *unshallow_args],
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+        )
+    except RuntimeError:
+        fallback_args = ["fetch", "--unshallow", "origin"] if is_shallow else ["fetch", "origin"]
+        try:
+            _run_git_with_retry(
+                ["-C", str(repo_dir), *fallback_args],
+                timeout=timeout,
+                max_retries=max_retries,
+                retry_backoff=retry_backoff,
+            )
+        except RuntimeError as exc2:
+            if fetch_err:
+                raise RuntimeError(f"Pinned commit {expected_sha} unavailable ({fetch_err}; {exc2})") from exc2
+            raise
+
+    if not _has_commit(repo_dir, expected_sha):
+        detail = f" ({fetch_err})" if fetch_err else ""
+        raise RuntimeError(
+            f"Pinned commit {expected_sha} was not found or is not fetchable from {url}{detail}; "
+            "refusing to substitute latest commit."
+        )
+
+
+def _acquire_repo(
+    entry: dict[str, Any],
+    target: Path,
+    *,
+    timeout: int,
+    max_retries: int,
+    retry_backoff: float,
+    existing_clean_repo: bool = False,
+) -> None:
+    url = entry["url"]
+    expected_sha = entry["commit"]
+    if existing_clean_repo:
+        _ensure_pinned_commit(
+            target,
+            url,
+            expected_sha,
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+        )
+        _run_git_with_retry(
+            ["-C", str(target), "checkout", "--detach", expected_sha],
+            timeout=min(timeout, 120),
+            max_retries=0,
+            retry_backoff=0.0,
+        )
+        verified = _inspect_upstream_checkout(target, expected_sha)
+        if not verified["commit_matches"] or not verified["has_tracked_files"]:
+            raise RuntimeError(f"Post-checkout verification failed for {target}: actual={verified['actual_commit']}, expected={expected_sha}")
+        return
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    stage_parent = Path(tempfile.mkdtemp(prefix=f".tmp-{target.name}-", dir=str(target.parent)))
+    stage_repo = stage_parent / "repo"
+    try:
+        _run_git_with_retry(
+            ["clone", "--depth", "1", "--single-branch", "--no-checkout", url, str(stage_repo)],
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+            on_before_retry=lambda: _rmtree_force(stage_repo),
+        )
+        _ensure_pinned_commit(
+            stage_repo,
+            url,
+            expected_sha,
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_backoff=retry_backoff,
+        )
+        _run_git_with_retry(
+            ["-C", str(stage_repo), "checkout", "--detach", expected_sha],
+            timeout=min(timeout, 120),
+            max_retries=0,
+            retry_backoff=0.0,
+        )
+        verified = _inspect_upstream_checkout(stage_repo, expected_sha)
+        if not verified["commit_matches"] or not verified["has_tracked_files"]:
+            raise RuntimeError(
+                f"Staged checkout verification failed for {entry['name']}: actual={verified['actual_commit']}, expected={expected_sha}"
+            )
+        shutil.move(str(stage_repo), str(target))
+    finally:
+        _rmtree_force(stage_parent)
+
+
+def fetch_upstream(
+    sources: list[str],
+    *,
+    dest: Path | None = None,
+    dry_run: bool = False,
+    max_retries: int = 2,
+    retry_backoff: float = 1.5,
+    timeout: int = 300,
+) -> dict[str, Any]:
+    """Selectively acquire pinned MIT/Apache-2.0 upstream creative resources with pin verification and safe recovery."""
     deps = _read_deps()
     by_id = {s["name"]: s for s in deps.get("upstream_skill_sources", [])}
     if sources == ["all"]:
@@ -177,26 +520,108 @@ def fetch_upstream(sources: list[str], *, dest: Path | None = None, dry_run: boo
         chosen = sources
 
     up_root = resolve_upstream_root(dest)
-    actions = []
+    actions: list[dict[str, Any]] = []
+    acquired_ids: list[str] = []
+    already_ids: list[str] = []
+    preserved_ids: list[str] = []
+    failed_ids: list[str] = []
+
     for sid in chosen:
         entry = by_id[sid]
         target = up_root / sid
-        state = "already_present" if target.exists() else "planned_clone"
-        actions.append({
+        expected_sha = entry["commit"]
+        info = _inspect_upstream_checkout(target, expected_sha)
+
+        action: dict[str, Any] = {
             "id": sid,
             "url": entry["url"],
-            "commit": entry["commit"],
+            "commit": expected_sha,
             "license": entry["license"],
             "destination": str(target),
-            "state": state,
-        })
-        if not dry_run and not target.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(["git", "clone", "--depth", "1", entry["url"], str(target)], check=True)
-            subprocess.run(["git", "-C", str(target), "fetch", "--depth", "1", "origin", entry["commit"]], check=True)
-            subprocess.run(["git", "-C", str(target), "checkout", "--detach", entry["commit"]], check=True)
+            "actual_commit": info["actual_commit"],
+            "commit_matches": info["commit_matches"],
+            "dirty": info["dirty"],
+        }
 
-    return {"dry_run": dry_run, "upstream_root": str(up_root), "actions": actions}
+        if not info["exists"]:
+            if dry_run:
+                action["state"] = "planned_clone"
+            else:
+                try:
+                    _acquire_repo(
+                        entry,
+                        target,
+                        timeout=timeout,
+                        max_retries=max_retries,
+                        retry_backoff=retry_backoff,
+                        existing_clean_repo=False,
+                    )
+                    post = _inspect_upstream_checkout(target, expected_sha)
+                    action["state"] = "cloned"
+                    action["actual_commit"] = post["actual_commit"]
+                    action["commit_matches"] = post["commit_matches"]
+                    acquired_ids.append(sid)
+                except Exception as exc:
+                    action["state"] = "failed"
+                    action["error"] = str(exc)
+                    failed_ids.append(sid)
+        elif info["status"] == "incomplete_or_non_git":
+            action["state"] = "blocked_incomplete_or_non_git" if dry_run else "failed"
+            action["error"] = (
+                f"Existing path '{target}' is incomplete or not an independent git checkout; "
+                "preserved untouched (remove or move it before retrying)."
+            )
+            failed_ids.append(sid)
+        elif info["dirty"]:
+            action["state"] = "would_preserve_modified" if dry_run else "preserved_modified"
+            action["note"] = "Existing upstream checkout has local modifications; preserved untouched."
+            preserved_ids.append(sid)
+        elif info["commit_matches"]:
+            action["state"] = "already_at_pin"
+            already_ids.append(sid)
+        else:
+            if dry_run:
+                action["state"] = "would_update_to_pin"
+            else:
+                try:
+                    _acquire_repo(
+                        entry,
+                        target,
+                        timeout=timeout,
+                        max_retries=max_retries,
+                        retry_backoff=retry_backoff,
+                        existing_clean_repo=True,
+                    )
+                    post = _inspect_upstream_checkout(target, expected_sha)
+                    action["state"] = "updated_to_pin"
+                    action["previous_commit"] = info["actual_commit"]
+                    action["actual_commit"] = post["actual_commit"]
+                    action["commit_matches"] = post["commit_matches"]
+                    acquired_ids.append(sid)
+                except Exception as exc:
+                    action["state"] = "failed"
+                    action["error"] = str(exc)
+                    failed_ids.append(sid)
+
+        actions.append(action)
+
+    return {
+        "dry_run": dry_run,
+        "upstream_root": str(up_root),
+        "ok": len(failed_ids) == 0,
+        "summary": {
+            "requested": len(chosen),
+            "acquired": len(acquired_ids),
+            "already_at_pin": len(already_ids),
+            "preserved_modified": len(preserved_ids),
+            "failed": len(failed_ids),
+            "acquired_ids": acquired_ids,
+            "already_at_pin_ids": already_ids,
+            "preserved_modified_ids": preserved_ids,
+            "failed_ids": failed_ids,
+        },
+        "actions": actions,
+    }
 
 
 def _detect_executable(env_var: str, which_names: list[str], extra_candidates: list[Path]) -> str | None:
@@ -262,8 +687,9 @@ def run_doctor() -> dict[str, Any]:
             deps_valid = False
 
     refs = check_references()
-    up_available = [k for k, v in refs["upstream_sources"].items() if v["status"] == "available"]
-    up_missing = [k for k, v in refs["upstream_sources"].items() if v["status"] != "available"]
+    up_available = [k for k, v in refs["upstream_sources"].items() if v["status"] in ("available", "available_modified")]
+    up_invalid = [k for k, v in refs["upstream_sources"].items() if v["status"] in ("wrong_commit", "incomplete_or_non_git")]
+    up_missing = [k for k, v in refs["upstream_sources"].items() if v["status"] not in ("available", "available_modified")]
 
     blender_probe = _probe_cli_version(blender_exe, ["--version"])
     blender_probe["mcp_note"] = "Verify live blender-mcp addon separately via get_addon_status."
@@ -290,6 +716,7 @@ def run_doctor() -> dict[str, Any]:
             "upstream_root": refs["upstream_root"],
             "broken_required_links": len(refs["broken_required_links"]),
             "upstream_available": up_available,
+            "upstream_invalid": up_invalid,
             "upstream_missing_or_optional": up_missing,
         },
         "runtime_capabilities": {
@@ -538,6 +965,8 @@ def main() -> int:
     p_fetch = sub.add_parser("fetch-upstream", help="Selectively clone pinned MIT/Apache-2.0 upstream resources")
     p_fetch.add_argument("--sources", required=True, help="Comma-separated upstream IDs from DEPENDENCIES.json, or 'all'")
     p_fetch.add_argument("--dest", type=Path, default=None)
+    p_fetch.add_argument("--retries", type=int, default=2, help="Bounded retries for transient git network errors")
+    p_fetch.add_argument("--timeout", type=int, default=300, help="Per-git-command timeout in seconds")
     p_fetch.add_argument("--dry-run", action="store_true")
 
     p_init = sub.add_parser("init-downstream", help="Safely install selected ChoreoLume skills into a downstream repo")
@@ -565,7 +994,15 @@ def main() -> int:
             return 0 if not res["broken_required_links"] else 2
         elif args.cmd == "fetch-upstream":
             srcs = [s.strip() for s in args.sources.split(",") if s.strip()]
-            print(json.dumps(fetch_upstream(srcs, dest=args.dest, dry_run=args.dry_run), indent=2))
+            res = fetch_upstream(
+                srcs,
+                dest=args.dest,
+                dry_run=args.dry_run,
+                max_retries=args.retries,
+                timeout=args.timeout,
+            )
+            print(json.dumps(res, indent=2))
+            return 0 if res["ok"] else 2
         elif args.cmd == "smoke":
             res = run_smoke()
             print(json.dumps(res, indent=2))

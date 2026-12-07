@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5 — 2026-12-08 (Upstream Pin & Acquisition Reliability Patch)
+- Fixed typoed `cc-blender-skill` commit pin in `DEPENDENCIES.json` (`a2634b588e80265e796aa35f8ab178d75105c2af` -> genuine upstream `HEAD` / `v1.4.0` commit `a2634b588e80265e796aa53f8ab178d75105c2af`) and verified all 12 upstream pins via live clean GitHub acquisition (`12/12` passing, including historical non-`HEAD` pins `mengto-skills` and `impeccable`).
+- Hardened `fetch_upstream` in `scripts/choreolume_ctl.py`: stages fresh clones atomically so partial failures never leave corrupt directories, resolves already-present/advertised/historical commits without substituting `HEAD`, adds bounded retries with backoff for transient network failures, continues acquiring remaining independent repositories on per-repo errors, preserves user-modified and unmanaged checkouts untouched, verifies post-checkout `HEAD`, and emits a structured summary with non-zero exit status on failure.
+- Hardened `check_references` and `run_doctor` in `scripts/choreolume_ctl.py` to verify independent `.git` top-level ownership, `HEAD == pinned_commit`, tracked file presence, and dirty state rather than marking incomplete, non-git, or wrong-commit directories as `available`.
+- Added offline regression tests in `tests/test_choreolume_portability.py` covering wrong-commit rejection, incomplete non-git rejection, historical pin fidelity without `HEAD` substitution, user modification preservation, partial multi-repo failure continuation, and bounded transient vs permanent retries (`7/7` passing).
+
 ## v0.1.4 — 2026-12-08 (Targeted Production Readiness Patch)
 - Generalized `art-direction-planning/SKILL.md` to derive direction, chapter cadence, copy length, and 8-area approval gates from real user preferences (making editorial restraint strictly optional) and added explicit permission gates for personal materials and external AI processing.
 - Fixed all 29 broken `../../upstream/` links across `.agents/skills/*/SKILL.md` (`../../../upstream/...`), added `check-refs` and selective pinned `fetch-upstream` to `scripts/choreolume_ctl.py`, and distinguished detected executables from verified runtime capabilities in `doctor`.

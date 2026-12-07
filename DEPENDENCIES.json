@@ -1,6 +1,6 @@
 {
   "name": "choreolume",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "category": "Agentic Creative Engineering Toolkit",
   "tagline": "Intelligence in motion.",
   "core_skills": [
@@ -131,7 +131,7 @@
     {
       "name": "cc-blender-skill",
       "url": "https://github.com/RobLe3/cc-blender-skill.git",
-      "commit": "a2634b588e80265e796aa35f8ab178d75105c2af",
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
       "license": "MIT",
       "status": "reference_adapted",
       "role": "Dual-MCP backend notes",
