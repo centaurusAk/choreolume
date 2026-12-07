@@ -60,6 +60,7 @@ git clone <choreolume-repo-url> choreolume
 Set-Location choreolume
 
 python scripts\choreolume_ctl.py doctor
+python scripts\choreolume_ctl.py check-refs
 python scripts\choreolume_ctl.py list-skills
 python scripts\choreolume_ctl.py smoke
 python -m unittest discover -s tests -v

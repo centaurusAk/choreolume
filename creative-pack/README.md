@@ -6,7 +6,7 @@ This workspace-scoped extension equips `creative-development-lab` with creative 
 
 | Skill | Responsibility | Primary Upstream Sources |
 |---|---|---|
-| `art-direction-planning` | Narrative beat ledgers, style bibles, Editorial Executive restraint | `impeccable`, `mengto-skills`, `denishumen/cinema-skills`, `benitoow/cinema-skills` |
+| `art-direction-planning` | User-adaptive creative direction, tailored narrative structures, style bibles, creative approval gates, privacy rules | `impeccable`, `mengto-skills`, `denishumen/cinema-skills`, `benitoow/cinema-skills` |
 | `cinematography-camera` | Framing, focal length/sensor-gate math, splines, Blender↔Three.js parity | `denishumen/cinema-skills`, `blender-ai-plugin`, `mengto-skills` |
 | `lighting-color-compositing` | Motivated lighting, AgX/compositor grading, Oklab reference continuity | `denishumen/cinema-skills`, `blender-ai-plugin` |
 | `blender-production-tech-art` | Blender 5.3 + `mcp-for-blender` adapter, staged `bmesh` builds, contact sheets, flicker/asset gates | `blender-ai-plugin`, `cc-blender-skill`, `blender-agent-skills`, `brilliant-blender-skill` |

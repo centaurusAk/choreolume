@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.4 — 2026-12-08 (Targeted Production Readiness Patch)
+- Generalized `art-direction-planning/SKILL.md` to derive direction, chapter cadence, copy length, and 8-area approval gates from real user preferences (making editorial restraint strictly optional) and added explicit permission gates for personal materials and external AI processing.
+- Fixed all 29 broken `../../upstream/` links across `.agents/skills/*/SKILL.md` (`../../../upstream/...`), added `check-refs` and selective pinned `fetch-upstream` to `scripts/choreolume_ctl.py`, and distinguished detected executables from verified runtime capabilities in `doctor`.
+- Hardened `init_downstream` in `scripts/choreolume_ctl.py`: validates lockfile ownership, verifies current SHA-256 hashes before overwriting, protects user-modified and unmanaged files across skills/scripts/references, preserves prior skill records during incremental installs, reads dynamic version `0.1.4` from `DEPENDENCIES.json`, and copies `vendor/LICENSE`, `THIRD_PARTY_NOTICES.md`, `DEPENDENCIES.json`, and `creative-pack` references cleanly.
+- Expanded `tests/test_choreolume_portability.py` with regression coverage for conflict preservation, additional skill installs, dry-run safety, `check-refs`, and vendor license inclusion.
+
 ## v0.1.3 — 2026-12-08 (Public Release Candidate)
 - Documented exact resolved `exp0b` dependency versions & licenses (`gsap@3.15.1` Standard "no charge" license, `three@0.174.0` MIT, `vite@6.4.6` MIT) and full demonstration image redistribution rights in `THIRD_PARTY_NOTICES.md`, `DEPENDENCIES.json`, and `README.md`.
 - Added verbatim MIT `creative-pack/scripts/vendor/LICENSE` alongside bundled `vendor/imaging.py`.

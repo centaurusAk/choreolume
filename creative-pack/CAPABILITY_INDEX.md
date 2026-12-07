@@ -9,10 +9,10 @@ Compact routing directory for `creative-development-lab` spanning native capabil
 | Art Direction & Storyboards | `art-direction-planning` | Active (workspace skill) | `.agents/skills/art-direction-planning/SKILL.md` |
 | Camera & Portrait Framing | `cinematography-camera` | Active (workspace skill) | `.agents/skills/cinematography-camera/SKILL.md` |
 | Lighting & Colour Grading | `lighting-color-compositing` | Active (workspace skill) | `.agents/skills/lighting-color-compositing/SKILL.md` |
-| Blender 5.3 Scenes & Export | `blender-production-tech-art` + Headless Blender `5.3.0` | Verified local (OptiX RTX 4070) | Set `BLENDER_EXE` (e.g. `D:/Games/Blender Foundation/Blender 5.3/blender.exe`) or `blender` on `PATH`: `blender -b --factory-startup --python ...` |
+| Blender 5.3 Scenes & Export | `blender-production-tech-art` + Headless Blender `5.3.0` | Verified local (OptiX RTX 4070) | Set `BLENDER_EXE` or ensure `blender` is on `PATH`: `blender -b --factory-startup --python ...` |
 | Interactive Blender Bridge | `blender-mcp_blender` (`get_scene_info`, `execute_blender_code`, `look`) | Active MCP (`protocol 18`, addon `2.2`); external `generators`/`media`/`libraries` = `"off"` | Verify with `get_addon_status` first; use headless CLI for heavy OptiX renders |
 | Web Motion, Scroll & Fallbacks | `creative-web-motion` + GSAP / Three.js / Playwright Chromium `149` | Active (workspace skill) + verified local | `.agents/skills/creative-web-motion/SKILL.md` |
-| Visual Inspection & Quality | `visual-critic` + `image_sanity_check.py` + `read_file` PNG inspection | Active (workspace skill) + verified local | Run deterministic sanity gates first, then inspect actual pixels with `read_file` |
+| Visual Inspection & Quality | `visual-critic` + `image_sanity_check.py` + `read_file` PNG inspection | Active (workspace skill) + verified local (MIT-vendored `imaging.py`) | Run `choreolume_ctl.py doctor` / `check-refs`; run deterministic sanity gates first, then inspect actual pixels with `read_file` |
 
 ## 2. Generative Image & Video Backends
 

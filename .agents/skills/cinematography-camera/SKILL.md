@@ -7,7 +7,7 @@ license: MIT
 
 # Cinematography & Camera Direction
 
-Camera motion is not object motion. Every lens choice, framing angle, and dolly move must have a story motivation.
+Camera motion is not object motion. Every lens choice, framing angle, and dolly move must carry an artistic or functional justification.
 
 ## Core Discipline
 
@@ -17,9 +17,10 @@ Camera motion is not object motion. Every lens choice, framing angle, and dolly 
 4. **Portrait-aspect camera framing guard:** Strict `VERTICAL` sensor fit narrows horizontal FOV on portrait viewports (`aspect < 1`, e.g. `390×844`) and crops subjects horizontally. When `aspect < 1`, expand `fovY` via horizontal-fit clamping (`2 * atan(tan(fovY_ref / 2) * (refAspect / max(aspect, 0.45)))`) or apply authored mobile camera/target offsets, and verify a portrait capture.
 5. **Occlusion & safe margins:** Verify `occluded_by == []` and keep `subject_screen_coverage` within brief bounds unless intentionally executing a foreground occlusion wipe.
 
-## Reusable Procedures & Scripts (Load On Demand)
+## Reusable Procedures & Scripts (Resolve via `choreolume_ctl.py check-refs`)
 
-- **Shot framing & continuity (180°/30° rules):** [camera-framing](../../upstream/denishumen-cinema-skills/skills/cinematography/camera-framing/SKILL.md) (ignore repo update/star footer).
-- **Lens language & movement:** [camera-lens-and-movement](../../upstream/denishumen-cinema-skills/skills/cinematography/camera-lens-and-movement/SKILL.md) and [control-camera-lenses](../../upstream/mengto-skills/agent-skills/3d/control-camera-lenses/SKILL.md).
-- **Executable Blender camera rig + occlusion check:** `camera_rig.py` via `creative-pack/scripts/blender_mcp_shim.py` (`run_skill_script("camera_rig", {...})`).
-- **Shot list markers:** `shot_list.py` via `blender_mcp_shim.py`.
+Core rules above apply immediately. Optional deep-dive references (fetch selectively with `fetch-upstream --sources denishumen-cinema-skills,mengto-skills,blender-ai-plugin`, or set `$CHOREOLUME_UPSTREAM_DIR`):
+- **Shot framing & continuity (180°/30° rules, `denishumen-cinema-skills`, MIT):** [camera-framing](../../../upstream/denishumen-cinema-skills/skills/cinematography/camera-framing/SKILL.md) *(ignore repo update/star footer)*.
+- **Lens language & movement (`denishumen-cinema-skills` / `mengto-skills`, MIT):** [camera-lens-and-movement](../../../upstream/denishumen-cinema-skills/skills/cinematography/camera-lens-and-movement/SKILL.md) and [control-camera-lenses](../../../upstream/mengto-skills/agent-skills/3d/control-camera-lenses/SKILL.md).
+- **Threshold-dolly recipe & Blender→Veo conditioning:** [threshold-dolly-production-recipe.md](../../../creative-pack/references/threshold-dolly-production-recipe.md) *(downstream: `.agents/choreolume/references/threshold-dolly-production-recipe.md`)*.
+- **Executable Blender camera rig & shot list (`blender-ai-plugin`, MIT):** `camera_rig.py` and `shot_list.py` via [blender_mcp_shim.py](../../../creative-pack/scripts/blender_mcp_shim.py).
