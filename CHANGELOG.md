@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.3 — 2026-12-08 (Public Release Candidate)
+- Documented exact resolved `exp0b` dependency versions & licenses (`gsap@3.15.1` Standard "no charge" license, `three@0.174.0` MIT, `vite@6.4.6` MIT) and full demonstration image redistribution rights in `THIRD_PARTY_NOTICES.md`, `DEPENDENCIES.json`, and `README.md`.
+- Added verbatim MIT `creative-pack/scripts/vendor/LICENSE` alongside bundled `vendor/imaging.py`.
+- Confirmed owner MIT licensing approval and prepared `centaurusAk/choreolume` for public GitHub release.
+
 ## v0.1.2 — 2026-12-07
 - Added explicit Original vs. Integrated Component table in `README.md` and clarified `gsap` / `three` / `vite` package licensing in `THIRD_PARTY_NOTICES.md`.
 

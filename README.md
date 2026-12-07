@@ -175,7 +175,7 @@ Large `.blend`/HDRI binaries, raw per-frame dumps, `node_modules`, and generated
 ## 14. Dependency Provenance & Licensing
 
 - **Machine-Readable Pins:** See [DEPENDENCIES.json](DEPENDENCIES.json).
-- **License Separation:** Original ChoreoLume code, skills, and documentation are licensed under **MIT** ([LICENSE](LICENSE), pending owner release confirmation). Third-party adapted scripts (`vendor/imaging.py`), Apache-2.0 playbooks, `OFL` fonts (`InstrumentSerif`), `CC0` Poly Haven metadata, Library of Congress public-domain photography, `Google Flow` watermarked outputs, and external `WanGP Community License 2.0` runtimes remain under their own licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **License Separation:** Original ChoreoLume code, skills, and documentation are licensed under **MIT** ([LICENSE](LICENSE)). Third-party adapted scripts (`vendor/imaging.py` + `vendor/LICENSE`), `Apache-2.0` markdown playbooks, resolved `exp0b` npm packages (`three@0.174.0` MIT, `vite@6.4.6` MIT, `gsap@3.15.1` under GreenSock/Webflow Standard `"no charge"` license `https://gsap.com/standard-license` — not bundled), `OFL` fonts (`InstrumentSerif`), `CC0` Poly Haven metadata, Library of Congress public-domain photography, `Google Flow` watermarked outputs, and external `WanGP Community License 2.0` runtimes remain under their own licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
