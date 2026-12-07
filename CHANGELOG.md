@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.1.2 — 2026-12-07
+- Added explicit Original vs. Integrated Component table in `README.md` and clarified `gsap` / `three` / `vite` package licensing in `THIRD_PARTY_NOTICES.md`.
+
 ## v0.1.1 — 2026-12-06
 - Replaced local-only `.mp4` relative links in `threshold-dolly-production-recipe.md` with archive paths and distributed PNG evidence links for zero broken links on clean clones.
 

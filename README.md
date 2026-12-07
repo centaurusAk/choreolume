@@ -40,6 +40,15 @@ Generative models, 3D DCC tools, and scroll-driven frontend frameworks fail in p
 
 ChoreoLume codifies hard-won recipes, deterministic pre-gates, and honest failure boundaries so downstream projects do not re-learn those lessons at production cost.
 
+### Original Contributions vs. Integrated Ecosystem Components
+
+| Component | Classification | Description & Attribution |
+| --- | --- | --- |
+| Six creative skills (`art-direction-planning`, `cinematography-camera`, `lighting-color-compositing`, `blender-production-tech-art`, `creative-web-motion`, `visual-critic`) | **INTEGRATION / ORIGINAL** | Original synthesis, domain gates, portrait framing guards, and Blender `5.3.0` rules routing selectively to curated MIT / Apache-2.0 upstream references without cloning full upstreams into every project. |
+| `scripts/choreolume_ctl.py`, `CAPABILITY_INDEX.md`, Blender→Veo threshold-dolly recipe, `verify_scrub.py`, `verify_parity.py`, `render_deterministic_dolly.py`, `wangp_batch.py`, `mcp_smoke.py`, `Stillroom` (`Exp 2`) | **ORIGINAL** | Authored directly in this project (scene scripts, portability CLI, downstream skill lock/rollback, browser scrub & parity harnesses, and experimental evaluations). |
+| `creative-pack/scripts/blender_mcp_shim.py` & `image_sanity_check.py` | **INTEGRATION / ADAPTED** | Thin compatibility wrappers (`blender_mcp_shim.py` adapts `proyecto26/blender-ai-plugin`; `image_sanity_check.py` wraps MIT-vendored `vendor/imaging.py` from `HabrielStark/brilliant-blender-skill`). |
+| External tools & upstream skills (`Blender`, `mcp-for-blender`, `Three.js`, `GSAP`, `WanGP`, `Google Flow`, 12 skill repos) | **UPSTREAM** | Retained under their original upstream identities and licenses; never claimed as ChoreoLume inventions. |
+
 ---
 
 ## 3. Quick Start (Core Toolkit — Zero Downloads, Zero Credits)
